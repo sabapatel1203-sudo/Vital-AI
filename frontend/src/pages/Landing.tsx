@@ -60,9 +60,9 @@ export const LandingPage: React.FC = () => {
 
               <div className="crimson-stat-item">
                 <div className="crimson-stat-val">
-                  6 <span style={{ fontSize: '0.85rem', color: 'var(--color-muted-pink)' }}>Systems</span>
+                  12 <span style={{ fontSize: '0.85rem', color: 'var(--color-muted-pink)' }}>Systems</span>
                 </div>
-                <div className="crimson-stat-label">3D Anatomical Organs</div>
+                <div className="crimson-stat-label">All 12 Anatomical Systems</div>
               </div>
 
               <div className="crimson-stat-item">
@@ -182,7 +182,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ── Ready to Experience Section ── */}
-      <section style={{ background: 'linear-gradient(180deg, var(--color-bg-burgundy) 0%, #200813 100%)', padding: '6rem 2.5rem', textAlign: 'center', borderTop: '1px solid rgba(143, 32, 56, 0.25)' }}>
+      <section style={{ background: 'linear-gradient(180deg, var(--color-plum) 0%, var(--color-plum-dark) 100%)', padding: '6rem 2.5rem', textAlign: 'center', borderTop: '1px solid rgba(233, 217, 201, 0.12)' }}>
         <div style={{ maxWidth: '780px', margin: '0 auto' }}>
           <h2 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '1.25rem' }}>
             Experience Your Personalized Digital Twin
@@ -205,8 +205,8 @@ export const LandingPage: React.FC = () => {
       <footer className="crimson-footer">
         <div className="crimson-footer-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div style={{ width: '22px', height: '22px', borderRadius: '4px', background: 'var(--color-heart-red)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Activity size={13} color="#FFF7F7" />
+            <div style={{ width: '22px', height: '22px', borderRadius: '4px', background: 'var(--color-arterial-rose)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Activity size={13} color="var(--color-bone-ivory)" />
             </div>
             <span style={{ fontSize: '0.95rem', fontWeight: 800, letterSpacing: '0.08em', color: 'var(--color-warm-white)' }}>
               VITALIS AI

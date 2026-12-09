@@ -16,8 +16,8 @@
   width: 320px;
   flex-shrink: 0;
   height: calc(100vh - 64px);
-  background: var(--color-bg-surface);
-  border-right: 1px solid rgba(143, 32, 56, 0.25);
+  background: var(--color-plum-surface);
+  border-right: 1px solid rgba(233, 217, 201, 0.12);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -26,8 +26,8 @@
 
 .workspace-patient-card {
   padding: 1.25rem;
-  border-bottom: 1px solid rgba(143, 32, 56, 0.25);
-  background: linear-gradient(180deg, rgba(59, 16, 30, 0.4) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(233, 217, 201, 0.12);
+  background: linear-gradient(180deg, rgba(68, 52, 65, 0.35) 0%, transparent 100%);
 }
 
 .workspace-patient-badge {
@@ -37,9 +37,9 @@
   font-size: 0.675rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--color-heart-red);
-  background: rgba(197, 40, 72, 0.15);
-  border: 1px solid rgba(197, 40, 72, 0.3);
+  color: var(--color-arterial-rose);
+  background: rgba(184, 111, 121, 0.15);
+  border: 1px solid rgba(184, 111, 121, 0.3);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-full);
   margin-bottom: 0.65rem;
@@ -48,13 +48,13 @@
 .workspace-patient-name {
   font-size: 1.15rem;
   font-weight: 800;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   margin-bottom: 0.25rem;
 }
 
 .workspace-patient-meta {
   font-size: 0.775rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   display: flex;
   gap: 0.5rem;
   align-items: center;
@@ -65,7 +65,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-brain-rose);
+  color: var(--color-arterial-rose-hover);
   padding: 1rem 1.25rem 0.5rem;
 }
 
@@ -84,7 +84,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   border: 1px solid transparent;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   cursor: pointer;
   transition: all var(--transition-fast);
   text-align: left;
@@ -92,14 +92,14 @@
 }
 
 .workspace-organ-item:hover {
-  background: rgba(59, 16, 30, 0.45);
-  border-color: rgba(143, 32, 56, 0.3);
+  background: rgba(68, 52, 65, 0.40);
+  border-color: rgba(184, 111, 121, 0.25);
 }
 
 .workspace-organ-item.active {
-  background: rgba(197, 40, 72, 0.2);
-  border-color: var(--color-heart-red);
-  box-shadow: 0 0 14px rgba(197, 40, 72, 0.25);
+  background: rgba(184, 111, 121, 0.22);
+  border-color: var(--color-arterial-rose);
+  box-shadow: 0 0 12px rgba(184, 111, 121, 0.25);
 }
 
 .workspace-organ-name {
@@ -114,14 +114,14 @@
   font-size: 0.7rem;
   padding: 0.15rem 0.45rem;
   border-radius: var(--radius-full);
-  background: rgba(143, 32, 56, 0.3);
-  color: var(--color-muted-pink);
+  background: rgba(184, 111, 121, 0.20);
+  color: var(--color-bone-ivory-muted);
   font-weight: 600;
 }
 
 .workspace-organ-item.active .workspace-organ-count {
-  background: var(--color-heart-red);
-  color: #fff;
+  background: var(--color-arterial-rose);
+  color: var(--color-plum-dark);
 }
 
 /* ── CENTER COLUMN: Large Interactive 3D Model ── */
@@ -132,7 +132,7 @@
   display: flex;
   flex-direction: column;
   padding: 1rem;
-  background: radial-gradient(circle at 50% 50%, #200913 0%, #18090f 80%);
+  background: radial-gradient(circle at 50% 50%, #3A2B36 0%, #1E151C 80%);
 }
 
 /* ── RIGHT COLUMN: Contextual Medical History Panel ── */
@@ -140,8 +140,8 @@
   width: 380px;
   flex-shrink: 0;
   height: calc(100vh - 64px);
-  background: var(--color-bg-surface);
-  border-left: 1px solid rgba(143, 32, 56, 0.25);
+  background: var(--color-plum-surface);
+  border-left: 1px solid rgba(233, 217, 201, 0.12);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -151,8 +151,8 @@
 
 .workspace-detail-header {
   padding: 1.25rem;
-  border-bottom: 1px solid rgba(143, 32, 56, 0.25);
-  background: linear-gradient(180deg, rgba(59, 16, 30, 0.4) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(233, 217, 201, 0.12);
+  background: linear-gradient(180deg, rgba(68, 52, 65, 0.35) 0%, transparent 100%);
   position: sticky;
   top: 0;
   backdrop-filter: blur(12px);
@@ -162,13 +162,13 @@
 .workspace-detail-title {
   font-size: 1.2rem;
   font-weight: 800;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   margin-top: 0.35rem;
 }
 
 .workspace-detail-system {
   font-size: 0.725rem;
-  color: var(--color-brain-rose);
+  color: var(--color-arterial-rose-hover);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 700;
@@ -192,48 +192,48 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
 
 .workspace-record-card {
-  background: var(--color-bg-surface-elevated);
-  border: 1px solid rgba(143, 32, 56, 0.3);
+  background: var(--color-plum-elevated);
+  border: 1px solid rgba(233, 217, 201, 0.12);
   border-radius: var(--radius-sm);
   padding: 0.85rem;
   transition: all var(--transition-fast);
 }
 
 .workspace-record-card:hover {
-  border-color: rgba(215, 131, 156, 0.4);
+  border-color: rgba(184, 111, 121, 0.35);
 }
 
 .workspace-record-tag {
   font-size: 0.675rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--color-heart-red);
+  color: var(--color-arterial-rose);
   margin-bottom: 0.25rem;
 }
 
 .workspace-record-title {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   margin-bottom: 0.2rem;
 }
 
 .workspace-record-meta {
   font-size: 0.75rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   line-height: 1.4;
 }
 
 .workspace-ai-insight-box {
-  background: rgba(143, 32, 56, 0.15);
-  border: 1px solid rgba(197, 40, 72, 0.35);
+  background: rgba(184, 111, 121, 0.14);
+  border: 1px solid rgba(184, 111, 121, 0.32);
   border-radius: var(--radius-md);
   padding: 0.95rem;
 }
@@ -241,7 +241,7 @@
 .workspace-empty-state {
   padding: 3rem 1.5rem;
   text-align: center;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   display: flex;
   flex-direction: column;
   align-items: center;

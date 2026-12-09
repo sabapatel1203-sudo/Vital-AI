@@ -40,11 +40,11 @@ export const RegisterPage: React.FC = () => {
 
   return (
     <div style={{ paddingTop: '64px', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-bg-burgundy)', padding: '2rem 1.5rem' }}>
-      <div style={{ width: '100%', maxWidth: '480px', background: 'var(--color-bg-surface)', border: '1px solid rgba(143, 32, 56, 0.35)', borderRadius: 'var(--radius-lg)', padding: '2.5rem', boxShadow: 'var(--shadow-lg)' }}>
+      <div style={{ width: '100%', maxWidth: '480px', background: 'var(--color-bg-surface)', border: '1px solid rgba(184, 111, 121, 0.35)', borderRadius: 'var(--radius-lg)', padding: '2.5rem', boxShadow: 'var(--shadow-lg)' }}>
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
           <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.25rem' }}>
             <div style={{ width: '28px', height: '28px', borderRadius: '4px', background: 'var(--color-heart-red)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Activity size={16} color="#FFF7F7" />
+              <Activity size={16} color="var(--color-bone-ivory)" />
             </div>
             <span style={{ fontSize: '1.05rem', fontWeight: 800, letterSpacing: '0.1em', color: 'var(--color-warm-white)' }}>
               VITALIS AI
@@ -59,7 +59,7 @@ export const RegisterPage: React.FC = () => {
         </div>
 
         {error && (
-          <div style={{ padding: '0.75rem 1rem', background: 'rgba(197, 40, 72, 0.15)', border: '1px solid rgba(197, 40, 72, 0.35)', borderRadius: 'var(--radius-sm)', color: '#ff94a8', fontSize: '0.825rem', marginBottom: '1.25rem' }}>
+          <div style={{ padding: '0.75rem 1rem', background: 'rgba(184, 111, 121, 0.15)', border: '1px solid rgba(184, 111, 121, 0.35)', borderRadius: 'var(--radius-sm)', color: '#E9D9C9', fontSize: '0.825rem', marginBottom: '1.25rem' }}>
             {error}
           </div>
         )}

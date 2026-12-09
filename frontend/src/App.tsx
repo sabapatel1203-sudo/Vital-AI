@@ -26,7 +26,7 @@ function App() {
 
   return (
     <MedicationAlarmProvider>
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <div className="app-container" style={{ backgroundColor: 'var(--color-bg-burgundy)', minHeight: '100vh' }}>
           <Navbar />
           <MedicationAlarmRingingOverlay />

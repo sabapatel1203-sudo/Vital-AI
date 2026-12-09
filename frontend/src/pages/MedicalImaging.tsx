@@ -577,7 +577,7 @@ export const MedicalImagingPage: React.FC = () => {
   return (
     <div style={{ paddingTop: '70px', minHeight: '100vh', background: 'var(--color-bg-burgundy)', color: 'var(--color-warm-white)' }}>
       {/* Top Header */}
-      <header style={{ padding: '1.25rem 2.5rem', background: 'var(--color-bg-surface)', borderBottom: '1px solid rgba(143, 32, 56, 0.25)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <header style={{ padding: '1.25rem 2.5rem', background: 'var(--color-bg-surface)', borderBottom: '1px solid rgba(184, 111, 121, 0.25)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             <span className="badge badge-crimson">{activeSeries.modality} Multi-Slice</span>
@@ -592,7 +592,7 @@ export const MedicalImagingPage: React.FC = () => {
 
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
           {/* View Mode Toggle: Volumetric DICOM vs Full Clinical Report Sheet */}
-          <div style={{ display: 'inline-flex', background: 'rgba(24, 9, 15, 0.85)', padding: '3px', borderRadius: 'var(--radius-full)', border: '1px solid rgba(143, 32, 56, 0.4)' }}>
+          <div style={{ display: 'inline-flex', background: 'rgba(30, 21, 28, 0.85)', padding: '3px', borderRadius: 'var(--radius-full)', border: '1px solid rgba(184, 111, 121, 0.4)' }}>
             <button
               className={`btn btn-sm ${viewMode === 'dicom' ? 'btn-primary' : 'btn-ghost'}`}
               onClick={() => setViewMode('dicom')}
@@ -622,7 +622,7 @@ export const MedicalImagingPage: React.FC = () => {
 
       {uploadSuccess && (
         <div style={{ maxWidth: '1440px', margin: '1rem auto 0', padding: '0 2rem' }}>
-          <div style={{ padding: '0.75rem 1.25rem', background: 'rgba(78, 170, 131, 0.15)', border: '1px solid var(--color-success)', borderRadius: 'var(--radius-sm)', color: '#8de8c1', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ padding: '0.75rem 1.25rem', background: 'rgba(184, 111, 121, 0.15)', border: '1px solid var(--color-success)', borderRadius: 'var(--radius-sm)', color: 'var(--color-bone-ivory)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <CheckCircle2 size={16} /> Custom diagnostic imaging file loaded successfully! Viewport calibrated.
           </div>
         </div>
@@ -646,8 +646,8 @@ export const MedicalImagingPage: React.FC = () => {
                   onClick={() => handleSelectSeries(s)}
                   style={{
                     padding: '1rem',
-                    background: isSelected ? 'rgba(197, 40, 72, 0.2)' : 'var(--color-bg-surface)',
-                    border: `1px solid ${isSelected ? 'var(--color-heart-red)' : 'rgba(143, 32, 56, 0.3)'}`,
+                    background: isSelected ? 'rgba(184, 111, 121, 0.2)' : 'var(--color-bg-surface)',
+                    border: `1px solid ${isSelected ? 'var(--color-heart-red)' : 'rgba(184, 111, 121, 0.3)'}`,
                     borderRadius: 'var(--radius-md)',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
@@ -669,7 +669,7 @@ export const MedicalImagingPage: React.FC = () => {
           </div>
 
           {/* Hounsfield Window & Calibration Presets */}
-          <div style={{ marginTop: '1.5rem', padding: '1.25rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+          <div style={{ marginTop: '1.5rem', padding: '1.25rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
             <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--color-warm-white)', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <Sliders size={14} color="var(--color-heart-red)" /> Hounsfield Calibration
             </div>
@@ -721,7 +721,7 @@ export const MedicalImagingPage: React.FC = () => {
             </div>
 
             {/* Feature Toggles */}
-            <div style={{ marginTop: '1rem', paddingTop: '0.85rem', borderTop: '1px solid rgba(143, 32, 56, 0.2)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <div style={{ marginTop: '1rem', paddingTop: '0.85rem', borderTop: '1px solid rgba(184, 111, 121, 0.2)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: 'var(--color-muted-pink)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
@@ -758,7 +758,7 @@ export const MedicalImagingPage: React.FC = () => {
                   height: '520px',
                   background: '#040103',
                   borderRadius: 'var(--radius-lg)',
-                  border: '1px solid rgba(143, 32, 56, 0.4)',
+                  border: '1px solid rgba(184, 111, 121, 0.4)',
                   position: 'relative',
                   overflow: 'hidden',
                   display: 'flex',
@@ -809,7 +809,7 @@ export const MedicalImagingPage: React.FC = () => {
                 </div>
 
                 {/* Bottom Controls Bar inside Viewport */}
-                <div style={{ position: 'absolute', bottom: '15px', display: 'flex', gap: '0.65rem', background: 'rgba(34, 13, 22, 0.85)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius-full)', border: '1px solid rgba(143, 32, 56, 0.4)', zIndex: 10 }}>
+                <div style={{ position: 'absolute', bottom: '15px', display: 'flex', gap: '0.65rem', background: 'rgba(48, 35, 45, 0.85)', padding: '0.4rem 0.85rem', borderRadius: 'var(--radius-full)', border: '1px solid rgba(184, 111, 121, 0.4)', zIndex: 10 }}>
                   <button className="btn btn-ghost btn-sm" onClick={() => setZoom((z) => Math.max(0.6, z - 0.2))} title="Zoom Out">
                     <ZoomOut size={14} />
                   </button>
@@ -826,7 +826,7 @@ export const MedicalImagingPage: React.FC = () => {
               </div>
 
               {/* Volumetric Slice Scrub Slider */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.75rem 1.25rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.75rem 1.25rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                 <span style={{ fontSize: '0.8rem', fontWeight: 700, minWidth: '90px' }}>
                   Slice {currentSlice} / {activeSeries.sliceCount}
                 </span>
@@ -841,7 +841,7 @@ export const MedicalImagingPage: React.FC = () => {
               </div>
 
               {/* Certified Radiologist Impression */}
-              <div style={{ padding: '1.25rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(143, 32, 56, 0.3)' }}>
+              <div style={{ padding: '1.25rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(184, 111, 121, 0.3)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--color-heart-red)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <Activity size={14} /> Certified Radiologist Impression
@@ -866,9 +866,9 @@ export const MedicalImagingPage: React.FC = () => {
                ───────────────────────────────────────────────────────────── */
             <div style={{ background: '#FFFDFD', color: '#1A0C12', borderRadius: 'var(--radius-lg)', padding: '2.5rem', boxShadow: '0 20px 50px rgba(0,0,0,0.6)', border: '1px solid #E2D9DC' }}>
               {/* Document Header with Hospital Letterhead */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #8F2038', paddingBottom: '1.25rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #B86F79', paddingBottom: '1.25rem' }}>
                 <div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#8F2038', letterSpacing: '-0.02em' }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#B86F79', letterSpacing: '-0.02em' }}>
                     {activeSeries.facility.toUpperCase()}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: '#684F57', marginTop: '0.15rem' }}>
@@ -887,10 +887,10 @@ export const MedicalImagingPage: React.FC = () => {
                     DATE PERFORMED: {activeSeries.date}
                   </div>
                   <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', justifyContent: 'flex-end' }}>
-                    <button className="btn btn-secondary btn-sm" onClick={() => window.print()} style={{ color: '#8F2038', borderColor: '#8F2038', fontSize: '0.7rem' }}>
+                    <button className="btn btn-secondary btn-sm" onClick={() => window.print()} style={{ color: '#B86F79', borderColor: '#B86F79', fontSize: '0.7rem' }}>
                       <Printer size={12} /> Print
                     </button>
-                    <button className="btn btn-secondary btn-sm" style={{ color: '#8F2038', borderColor: '#8F2038', fontSize: '0.7rem' }}>
+                    <button className="btn btn-secondary btn-sm" style={{ color: '#B86F79', borderColor: '#B86F79', fontSize: '0.7rem' }}>
                       <Download size={12} /> PDF
                     </button>
                   </div>
@@ -920,32 +920,32 @@ export const MedicalImagingPage: React.FC = () => {
               {/* Clinical Report Body */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', fontSize: '0.85rem', lineHeight: 1.6, color: '#2B141E' }}>
                 <div>
-                  <strong style={{ color: '#8F2038', display: 'block', fontSize: '0.8rem', textTransform: 'uppercase' }}>STUDY DESCRIPTION</strong>
+                  <strong style={{ color: '#B86F79', display: 'block', fontSize: '0.8rem', textTransform: 'uppercase' }}>STUDY DESCRIPTION</strong>
                   {activeSeries.title}
                 </div>
 
                 <div>
-                  <strong style={{ color: '#8F2038', display: 'block', fontSize: '0.8rem', textTransform: 'uppercase' }}>CLINICAL INDICATION</strong>
+                  <strong style={{ color: '#B86F79', display: 'block', fontSize: '0.8rem', textTransform: 'uppercase' }}>CLINICAL INDICATION</strong>
                   {activeSeries.indication}
                 </div>
 
                 <div>
-                  <strong style={{ color: '#8F2038', display: 'block', fontSize: '0.8rem', textTransform: 'uppercase' }}>IMAGING TECHNIQUE</strong>
+                  <strong style={{ color: '#B86F79', display: 'block', fontSize: '0.8rem', textTransform: 'uppercase' }}>IMAGING TECHNIQUE</strong>
                   {activeSeries.technique}
                 </div>
 
                 {/* Embedded Key Image PACS Film Plates */}
                 <div>
-                  <strong style={{ color: '#8F2038', display: 'block', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+                  <strong style={{ color: '#B86F79', display: 'block', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                     KEY RADIOLOGICAL IMAGING SNAPSHOTS
                   </strong>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
                     {[1, 2, 3].map((f) => (
                       <div key={f} style={{ background: '#080205', borderRadius: '4px', padding: '0.5rem', textAlign: 'center', border: '1px solid #C4AAB2' }}>
                         <div style={{ height: '110px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <Crosshair size={32} color="#C52848" opacity={0.6} />
+                          <Crosshair size={32} color="#B86F79" opacity={0.6} />
                         </div>
-                        <div style={{ fontSize: '0.65rem', color: '#FFF7F7', fontFamily: 'monospace' }}>
+                        <div style={{ fontSize: '0.65rem', color: 'var(--color-bone-ivory)', fontFamily: 'monospace' }}>
                           FRAME #{f * 4} • SAGITTAL FOCUS
                         </div>
                       </div>
@@ -954,8 +954,8 @@ export const MedicalImagingPage: React.FC = () => {
                 </div>
 
                 {/* Certified Impression */}
-                <div style={{ background: '#FAF1F3', padding: '1rem', borderLeft: '4px solid #C52848', borderRadius: '0 6px 6px 0' }}>
-                  <strong style={{ color: '#8F2038', display: 'block', fontSize: '0.825rem', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
+                <div style={{ background: 'rgba(48, 35, 45, 0.85)', padding: '1rem', borderLeft: '4px solid #B86F79', borderRadius: '0 6px 6px 0' }}>
+                  <strong style={{ color: '#B86F79', display: 'block', fontSize: '0.825rem', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
                     CERTIFIED CLINICAL IMPRESSION
                   </strong>
                   <p style={{ margin: 0, fontWeight: 600, color: '#1A0C12' }}>
@@ -970,7 +970,7 @@ export const MedicalImagingPage: React.FC = () => {
                     <div style={{ fontFamily: 'monospace' }}>SHA-256 DIGITAL FINGERPRINT: 4092-B7C4-A19F-E8D2</div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontFamily: 'Brush Script MT, cursive', fontSize: '1.4rem', color: '#8F2038' }}>
+                    <div style={{ fontFamily: 'Brush Script MT, cursive', fontSize: '1.4rem', color: '#B86F79' }}>
                       {activeSeries.physician.split(' ')[1]} {activeSeries.physician.split(' ')[2]}
                     </div>
                     <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#1A0C12' }}>

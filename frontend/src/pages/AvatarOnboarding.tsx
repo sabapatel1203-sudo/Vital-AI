@@ -81,7 +81,7 @@ export const AvatarOnboardingPage: React.FC = () => {
     } catch (err) {
       console.warn('Camera access denied or unavailable:', err);
       // Fallback demo snapshot
-      setCapturedImage('/assets/hero.png');
+      setCapturedImage(`${import.meta.env.BASE_URL}assets/hero.png`);
       setIsCameraActive(false);
     }
   };
@@ -237,7 +237,7 @@ export const AvatarOnboardingPage: React.FC = () => {
 
             {/* Method A Detail Panel */}
             {method === 'photo' && (
-              <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(143, 32, 56, 0.3)' }}>
+              <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(184, 111, 121, 0.3)' }}>
                 <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.75rem' }}>Upload Reference Photograph</h4>
                 <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                   <input
@@ -275,7 +275,7 @@ export const AvatarOnboardingPage: React.FC = () => {
                 </div>
 
                 {/* Explicit Consent Checkbox */}
-                <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(143, 32, 56, 0.25)', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+                <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(184, 111, 121, 0.25)', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                   <input
                     type="checkbox"
                     id="consent-check"
@@ -292,7 +292,7 @@ export const AvatarOnboardingPage: React.FC = () => {
 
             {/* Method B Detail Panel */}
             {method === 'camera' && (
-              <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(143, 32, 56, 0.3)', textAlign: 'center' }}>
+              <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(184, 111, 121, 0.3)', textAlign: 'center' }}>
                 <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>Camera Live Reference Capture</h4>
                 <p style={{ fontSize: '0.8rem', color: 'var(--color-muted-pink)' }}>
                   Position your face and upper torso inside the dashed alignment frame.
@@ -309,11 +309,16 @@ export const AvatarOnboardingPage: React.FC = () => {
                   )}
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                   {capturedImage ? (
-                    <button className="btn btn-secondary" onClick={startCamera}>
-                      <RefreshCw size={15} /> Retake Photo
-                    </button>
+                    <>
+                      <button className="btn btn-secondary" onClick={startCamera}>
+                        <RefreshCw size={15} /> Retake Photo
+                      </button>
+                      <button className="btn btn-ghost" onClick={() => setCapturedImage(null)}>
+                        Delete Snapshot
+                      </button>
+                    </>
                   ) : (
                     <button className="btn btn-primary" onClick={captureSnapshot}>
                       <Camera size={16} /> Capture Reference Portrait
@@ -417,7 +422,7 @@ export const AvatarOnboardingPage: React.FC = () => {
               </p>
             </div>
 
-            <div style={{ height: '480px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid rgba(143, 32, 56, 0.4)' }}>
+            <div style={{ height: '480px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid rgba(184, 111, 121, 0.4)' }}>
               <HumanTwin3D mode="avatar" compact={false} />
             </div>
 
@@ -474,12 +479,12 @@ export const AvatarOnboardingPage: React.FC = () => {
             </div>
 
             {anatomyMode === 'imaging' && (
-              <div style={{ marginTop: '1.5rem', padding: '1.5rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(143, 32, 56, 0.3)' }}>
+              <div style={{ marginTop: '1.5rem', padding: '1.5rem', background: 'var(--color-bg-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(184, 111, 121, 0.3)' }}>
                 <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.5rem' }}>Upload Verified Medical Imaging Dataset</h4>
                 <p style={{ fontSize: '0.8rem', color: 'var(--color-muted-pink)', marginBottom: '1rem' }}>
                   Support for multi-slice DICOM series, volumetric NIfTI, and certified radiology reports.
                 </p>
-                <div style={{ border: '2px dashed rgba(143, 32, 56, 0.4)', borderRadius: 'var(--radius-md)', padding: '2rem', textAlign: 'center' }}>
+                <div style={{ border: '2px dashed rgba(184, 111, 121, 0.4)', borderRadius: 'var(--radius-md)', padding: '2rem', textAlign: 'center' }}>
                   <Upload size={32} color="var(--color-heart-red)" style={{ margin: '0 auto 0.75rem' }} />
                   <div style={{ fontSize: '0.875rem', fontWeight: 600 }}>Drag and drop DICOM / CT / MRI archive (.zip, .dcm)</div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)', marginTop: '0.35rem' }}>
@@ -508,7 +513,7 @@ export const AvatarOnboardingPage: React.FC = () => {
               Your answers help calibrate physiological telemetry and connect your records to the appropriate 3D organs.
             </p>
 
-            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid rgba(143, 32, 56, 0.3)', borderRadius: 'var(--radius-lg)', padding: '2rem' }}>
+            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid rgba(184, 111, 121, 0.3)', borderRadius: 'var(--radius-lg)', padding: '2rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.35rem' }}>
@@ -605,8 +610,8 @@ export const AvatarOnboardingPage: React.FC = () => {
         {/* ── STEP 5: ENTER DASHBOARD ── */}
         {currentStep === 5 && (
           <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
-            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--color-heart-red), var(--color-crimson))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', boxShadow: '0 0 24px rgba(197, 40, 72, 0.4)' }}>
-              <Heart size={32} color="#FFF7F7" />
+            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--color-heart-red), var(--color-crimson))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', boxShadow: '0 0 24px rgba(184, 111, 121, 0.4)' }}>
+              <Heart size={32} color="var(--color-bone-ivory)" />
             </div>
 
             <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '0.5rem' }}>

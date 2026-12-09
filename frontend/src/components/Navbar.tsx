@@ -39,7 +39,7 @@ export const Navbar: React.FC = () => {
       {/* Brand Crest */}
       <Link to="/" className="crimson-navbar__brand">
         <div className="crimson-navbar__crest">
-          <Activity size={16} color="#FFF7F7" />
+          <Activity size={16} color="var(--color-bone-ivory)" />
         </div>
         <span className="crimson-navbar__logo-text">VITALIS AI</span>
         <span className="crimson-navbar__logo-tag">BIO-TWIN</span>

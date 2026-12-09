@@ -5,7 +5,7 @@ import { Dna, Cpu, Activity, ArrowRight } from 'lucide-react';
 export const ResearchPage: React.FC = () => {
   return (
     <div style={{ paddingTop: '64px', minHeight: '100vh', backgroundColor: 'var(--color-bg-burgundy)', color: 'var(--color-warm-white)' }}>
-      <section style={{ padding: '5rem 2.5rem', textAlign: 'center', background: 'radial-gradient(circle at 50% 30%, #320d1c 0%, #18090f 75%)', borderBottom: '1px solid rgba(143, 32, 56, 0.25)' }}>
+      <section style={{ padding: '5rem 2.5rem', textAlign: 'center', background: 'radial-gradient(circle at 50% 30%, #382B36 0%, #1E151C 75%)', borderBottom: '1px solid rgba(233, 217, 201, 0.12)' }}>
         <div style={{ maxWidth: '820px', margin: '0 auto' }}>
           <span className="badge badge-crimson" style={{ marginBottom: '1.25rem' }}>
             Genomic & Population Health

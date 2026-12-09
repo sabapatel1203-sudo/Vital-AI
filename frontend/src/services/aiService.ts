@@ -118,18 +118,102 @@ Your cardiovascular biomarkers demonstrate excellent stability. Maintain your re
       'Does Atorvastatin affect my ALT level?',
       'What is the difference between ALT and AST?',
     ];
-  } else if (lowerQuery.includes('kidney') || lowerQuery.includes('egfr') || lowerQuery.includes('creatinine') || lowerQuery.includes('renal')) {
+  } else if (lowerQuery.includes('kidney') || lowerQuery.includes('egfr') || lowerQuery.includes('creatinine') || lowerQuery.includes('renal') || lowerQuery.includes('urine')) {
     referencedOrgan = 'kidneys';
     citations = ['KDIGO 2024 Clinical Practice Guideline for CKD Evaluation', 'National Kidney Foundation Standards'];
-    responseText = `Your Renal (Kidney) Physiological Function:
+    if (language === 'hi') {
+      responseText = `गुर्दे (किडनी) और मूत्र परीक्षण विश्लेषण:
+• ईजीएफआर (eGFR): 98 mL/min (उत्कृष्ट फिल्ट्रेशन क्षमता)।
+• सीरम क्रिएटिनिन: 0.82 mg/dL (सामान्य)।
+• यूरिन प्रोटीन: नेगेटिव (शून्य प्रोटीन रिसाव)।
+आपकी किडनी स्वस्थ हैं और लिसिनोप्रिल दवा को बहुत अच्छी तरह सहन कर रही हैं।`;
+    } else if (language === 'gu') {
+      responseText = `કિડની અને પેશાબ પરીક્ષણ વિશ્લેષણ:
+• eGFR: 98 mL/min (શ્રેષ્ઠ ક્ષમતા).
+• સીરમ ક્રિએટિનાઇન: 0.82 mg/dL (સામાન્ય).
+• પેશાબ પ્રોટીન: નેગેટિવ.
+તમારી કિડની સંપૂર્ણપણે સ્વસ્થ છે અને લિસિનોપ્રિલ યોગ્ય રીતે કાર્ય કરે છે.`;
+    } else {
+      responseText = `Your Renal (Kidney) Physiological Function:
 • eGFR (Estimated Glomerular Filtration Rate): 98 mL/min/1.73m² (Normal: > 90 mL/min).
 • Serum Creatinine: 0.82 mg/dL (Normal: 0.57 - 1.00 mg/dL).
+• Urine Protein Dipstick: Negative (Zero protein loss).
 • Serum Potassium: 4.4 mmol/L (Normal: 3.5 - 5.1 mmol/L).
 
 Interpretation: Your kidneys are functioning at optimal Stage 1 filtration capacity. This confirms that your ACE-inhibitor (Lisinopril) is well-tolerated without any kidney strain or potassium retention.`;
+    }
     followUpSuggestions = [
       'Why is eGFR important when taking Lisinopril?',
       'What is a healthy daily fluid intake for my kidneys?',
+      'What does a negative urine protein test mean?',
+    ];
+  } else if (lowerQuery.includes('ecg') || lowerQuery.includes('ekg') || lowerQuery.includes('rhythm') || lowerQuery.includes('electrical')) {
+    referencedOrgan = 'heart';
+    citations = ['AHA/ACC Clinical Guidelines for Electrocardiography', 'Heart Rhythm Society Standards'];
+    if (language === 'hi') {
+      responseText = `ईसीजी (ECG) रिपोर्ट का विश्लेषण:
+आपकी 12-लीड ईसीजी रिपोर्ट पूरी तरह सामान्य है। हृदय की गति 72 बीट्स प्रति मिनट (सामान्य साइनस रिदम) है। कोई इस्केमिया (रक्त संचार में रुकावट) या हृदय की दीवार के मोटे होने के संकेत नहीं हैं।`;
+    } else if (language === 'gu') {
+      responseText = `ઇસીજી (ECG) રિપોર્ટ વિશ્લેષણ:
+તમારો 12-લીડ ઇસીજી રિપોર્ટ સામાન્ય છે. હૃદયના ધબકારા 72 ધબકારા/મિનિટ (સામાન્ય સાઇનસ રિધમ) છે. હૃદયમાં કોઈ પણ પ્રકારની ખામી નથી.`;
+    } else {
+      responseText = `Your 12-Lead Resting ECG Analysis:
+• Heart Rate: 72 bpm in Normal Sinus Rhythm (NSR).
+• PR Interval: 164 ms (Normal atrioventricular conduction).
+• QRS Duration: 88 ms (Narrow complex, no bundle branch block).
+• QTc Interval: 432 ms (Within safe female limits < 460 ms).
+• ST Segments: Isoelectric across all 12 leads (No ischemia or acute injury).
+
+Summary: Your heart's electrical wiring is conducting symmetrically with zero conduction delay or ischemic remodeling.`;
+    }
+    followUpSuggestions = [
+      'What does normal sinus rhythm mean?',
+      'Why was a QTc interval measured?',
+      'How does hypertension affect an ECG?',
+    ];
+  } else if (lowerQuery.includes('spine') || lowerQuery.includes('mri') || lowerQuery.includes('back') || lowerQuery.includes('disc')) {
+    referencedOrgan = 'skeletal';
+    citations = ['North American Spine Society Guidelines', 'American College of Radiology Appropriateness Criteria'];
+    if (language === 'hi') {
+      responseText = `रीढ़ की हड्डी (लम्बर स्पाइन) एमआरआई विश्लेषण:
+आपकी 3T एमआरआई रिपोर्ट में L4-L5 स्तर पर एक बहुत हल्का सा डिस्क उभार (bulge) देखा गया है, जो किसी भी तंत्रिका (nerve) को नहीं छू रहा है। रीढ़ की नाल (spinal canal) पूरी तरह खुली है और कोई हर्नियेशन या साइटिका का संकेत नहीं है।`;
+    } else if (language === 'gu') {
+      responseText = `કરોડરજ્જુ (MRI) વિશ્લેષણ:
+તમારા 3T MRI રિપોર્ટમાં L4-L5 ડિસ્ક પર એક નાનો બલ્જ છે જે કોઈ નસને દબાવતો નથી. ન્યુરલ ફોરામિના એકદમ સામાન્ય છે.`;
+    } else {
+      responseText = `Your 3T Lumbar Spine MRI Synthesis:
+• Alignment: Normal lumbar lordosis preserved with intact vertebral heights.
+• Disc Status: L4-L5 exhibits a mild, broad-based annular bulge without focal extrusion.
+• Neural Safety: Spinal canal diameter is 14.2 mm (wide open). Bilateral neural exit foramina are completely patent.
+• Clinical Meaning: There is no spinal nerve root impingement, cord compression, or structural herniation. Your back symptoms are postural and muscle-strain related, responding well to core stability exercises.`;
+    }
+    followUpSuggestions = [
+      'What core exercises help protect L4-L5?',
+      'Can an annular bulge resolve on its own?',
+      'Do I need any surgery or injections for my back?',
+    ];
+  } else if (lowerQuery.includes('calcium') || lowerQuery.includes('cac') || lowerQuery.includes('scan') || lowerQuery.includes('x-ray') || lowerQuery.includes('xray')) {
+    referencedOrgan = 'heart';
+    citations = ['MESA (Multi-Ethnic Study of Atherosclerosis) Trial Standards', 'Society of Cardiovascular Computed Tomography'];
+    if (language === 'hi') {
+      responseText = `कोरोनरी कैल्शियम सीटी और चेस्ट एक्स-रे विश्लेषण:
+• अगाटस्टन कैल्शियम स्कोर: 0 (सर्वश्रेष्ठ संभव परिणाम)। कोरोनरी धमनियों में कोई सख्त प्लाक नहीं है।
+• चेस्ट एक्स-रे: दिल का आकार सामान्य है (CTR 0.44) और दोनों फेफड़े पूरी तरह साफ हैं।
+आपका 10-वर्षीय हृदय जोखिम अत्यंत न्यून (< 1.5%) है।`;
+    } else if (language === 'gu') {
+      responseText = `કોરોનરી કેલ્શિયમ સ્કોર અને એક્સ-રે:
+• કેલ્શિયમ સ્કોર: 0 (શ્રેષ્ઠ સ્કોર). હૃદયની ધમનીઓ સંપૂર્ણપણે સાફ છે.
+• છાતીનો એક્સ-રે: સામાન્ય કદ અને ફેફસાં સ્વચ્છ છે.`;
+    } else {
+      responseText = `Diagnostic Radiology & CT Imaging Summary:
+• Coronary Artery Calcium (CAC) CT: Agatston Score = 0. Zero detectable calcified atherosclerotic plaque in any coronary artery. Places you in the < 25th percentile for age and sex.
+• Chest Radiograph (X-Ray): Normal cardiothoracic ratio of 0.44 (no heart enlargement), with clear bilateral pulmonary fields and sharp costophrenic angles.
+• Clinical Significance: Excellent long-term cardiovascular safety warranty with extremely low 10-year major cardiac event risk.`;
+    }
+    followUpSuggestions = [
+      'How long is a CAC score of 0 valid?',
+      'Does a score of 0 mean I can stop my statin?',
+      'What does cardiothoracic ratio 0.44 mean?',
     ];
   } else {
     // General Conversational Health Query

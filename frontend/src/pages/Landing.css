@@ -16,7 +16,7 @@
   padding-top: 64px;
   display: flex;
   align-items: center;
-  background: radial-gradient(circle at 65% 50%, #2f0d1a 0%, #1c0811 45%, #18090f 100%);
+  background: radial-gradient(circle at 65% 50%, #3A2B36 0%, #30232D 45%, #1E151C 100%);
   overflow: hidden;
 }
 
@@ -29,7 +29,7 @@
   width: 580px;
   height: 680px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(197, 40, 72, 0.22) 0%, rgba(143, 32, 56, 0.12) 40%, transparent 70%);
+  background: radial-gradient(circle, rgba(184, 111, 121, 0.16) 0%, rgba(48, 35, 45, 0.20) 40%, transparent 70%);
   filter: blur(60px);
   pointer-events: none;
 }
@@ -55,9 +55,9 @@
   gap: 0.5rem;
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
-  background: rgba(197, 40, 72, 0.12);
-  border: 1px solid rgba(197, 40, 72, 0.3);
-  color: var(--color-brain-rose);
+  background: rgba(184, 111, 121, 0.12);
+  border: 1px solid rgba(184, 111, 121, 0.30);
+  color: var(--color-arterial-rose-hover);
   font-size: 0.775rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -70,13 +70,13 @@
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   margin-bottom: 1.5rem;
   text-transform: uppercase;
 }
 
 .crimson-hero__headline-accent {
-  background: linear-gradient(135deg, var(--color-warm-white) 30%, var(--color-brain-rose) 100%);
+  background: linear-gradient(135deg, var(--color-bone-ivory) 30%, var(--color-arterial-rose-hover) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -84,7 +84,7 @@
 .crimson-hero__subtext {
   font-size: 1.15rem;
   line-height: 1.7;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   max-width: 520px;
   margin-bottom: 2.5rem;
 }
@@ -101,7 +101,7 @@
   gap: 2.5rem;
   margin-top: 3.5rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(143, 32, 56, 0.25);
+  border-top: 1px solid rgba(233, 217, 201, 0.12);
 }
 
 .crimson-stat-item {
@@ -112,7 +112,7 @@
 .crimson-stat-val {
   font-size: 1.65rem;
   font-weight: 800;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -141,8 +141,8 @@
   position: absolute;
   padding: 0.65rem 0.95rem;
   border-radius: var(--radius-sm);
-  background: rgba(34, 13, 22, 0.88);
-  border: 1px solid rgba(197, 40, 72, 0.35);
+  background: rgba(48, 35, 45, 0.90);
+  border: 1px solid rgba(184, 111, 121, 0.35);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   z-index: 10;
@@ -169,7 +169,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--color-heart-red);
+  color: var(--color-arterial-rose);
   letter-spacing: 0.06em;
   display: flex;
   align-items: center;
@@ -179,13 +179,13 @@
 .hero-marker-value {
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   margin-top: 0.15rem;
 }
 
 .hero-marker-desc {
   font-size: 0.725rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   margin-top: 0.15rem;
   line-height: 1.35;
 }
@@ -208,7 +208,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-heart-red);
+  color: var(--color-arterial-rose);
   margin-bottom: 0.75rem;
   display: inline-block;
 }
@@ -217,13 +217,13 @@
   font-size: 2.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   margin-bottom: 1rem;
 }
 
 .crimson-section-subtitle {
   font-size: 1.05rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   line-height: 1.6;
 }
 
@@ -234,8 +234,8 @@
 }
 
 .crimson-pillar-card {
-  background: var(--color-bg-surface);
-  border: 1px solid rgba(143, 32, 56, 0.3);
+  background: var(--color-plum-surface);
+  border: 1px solid rgba(233, 217, 201, 0.12);
   border-radius: var(--radius-lg);
   padding: 2.25rem;
   box-shadow: var(--shadow-sm);
@@ -245,8 +245,8 @@
 }
 
 .crimson-pillar-card:hover {
-  border-color: rgba(215, 131, 156, 0.45);
-  box-shadow: 0 12px 36px rgba(10, 3, 6, 0.8);
+  border-color: rgba(184, 111, 121, 0.40);
+  box-shadow: 0 12px 36px rgba(30, 21, 28, 0.8);
   transform: translateY(-3px);
 }
 
@@ -254,9 +254,9 @@
   width: 48px;
   height: 48px;
   border-radius: var(--radius-sm);
-  background: rgba(197, 40, 72, 0.18);
-  border: 1px solid rgba(197, 40, 72, 0.35);
-  color: var(--color-heart-red);
+  background: rgba(184, 111, 121, 0.16);
+  border: 1px solid rgba(184, 111, 121, 0.32);
+  color: var(--color-arterial-rose);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -266,21 +266,21 @@
 .crimson-pillar-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   margin-bottom: 0.75rem;
 }
 
 .crimson-pillar-desc {
   font-size: 0.875rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   line-height: 1.65;
 }
 
 /* ── Footer ── */
 .crimson-footer {
-  border-top: 1px solid rgba(143, 32, 56, 0.25);
+  border-top: 1px solid rgba(233, 217, 201, 0.12);
   padding: 3.5rem 2.5rem;
-  background: #12060c;
+  background: #1E151C;
 }
 
 .crimson-footer-inner {

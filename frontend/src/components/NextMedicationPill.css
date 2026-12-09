@@ -3,10 +3,10 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.35rem 0.75rem;
-  background: rgba(30, 9, 17, 0.85);
-  border: 1px solid rgba(197, 40, 72, 0.45);
+  background: rgba(48, 35, 45, 0.88);
+  border: 1px solid rgba(184, 111, 121, 0.35);
   border-radius: 9999px;
-  color: var(--color-warm-white, #FFF7F7);
+  color: var(--color-bone-ivory);
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
@@ -16,10 +16,10 @@
 }
 
 .next-med-pill:hover {
-  background: rgba(59, 16, 30, 0.95);
-  border-color: var(--color-heart-red, #C52848);
+  background: rgba(68, 52, 65, 0.95);
+  border-color: var(--color-arterial-rose);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(197, 40, 72, 0.35);
+  box-shadow: 0 4px 14px rgba(184, 111, 121, 0.25);
 }
 
 .next-med-pill__left {
@@ -32,21 +32,21 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--color-heart-red, #C52848);
-  box-shadow: 0 0 8px var(--color-heart-red, #C52848);
+  background-color: var(--color-arterial-rose);
+  box-shadow: 0 0 8px var(--color-arterial-rose);
   animation: pulse-ring 2s infinite ease-out;
 }
 
 .next-med-pill__icon {
   display: flex;
   align-items: center;
-  color: var(--color-brain-rose, #D7839C);
+  color: var(--color-arterial-rose-hover);
 }
 
 .next-med-pill__name {
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #FFF7F7;
+  color: var(--color-bone-ivory);
 }
 
 .next-med-pill__right {
@@ -54,15 +54,15 @@
   align-items: center;
   gap: 0.3rem;
   padding-left: 0.45rem;
-  border-left: 1px solid rgba(143, 32, 56, 0.4);
-  color: var(--color-brain-rose, #D7839C);
+  border-left: 1px solid rgba(184, 111, 121, 0.3);
+  color: var(--color-arterial-rose-hover);
   font-feature-settings: 'tnum';
   font-variant-numeric: tabular-nums;
   font-size: 0.725rem;
 }
 
 .next-med-pill--alerting {
-  background: linear-gradient(135deg, rgba(143, 32, 56, 0.9), rgba(197, 40, 72, 0.85));
+  background: linear-gradient(135deg, rgba(184, 111, 121, 0.9), rgba(184, 111, 121, 0.85));
   border-color: #ff3366;
   box-shadow: 0 0 16px rgba(255, 51, 102, 0.6);
   animation: alerting-glow 1.2s infinite alternate ease-in-out;
@@ -80,15 +80,15 @@
 @keyframes pulse-ring {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(197, 40, 72, 0.7);
+    box-shadow: 0 0 0 0 rgba(184, 111, 121, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(197, 40, 72, 0);
+    box-shadow: 0 0 0 6px rgba(184, 111, 121, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(197, 40, 72, 0);
+    box-shadow: 0 0 0 0 rgba(184, 111, 121, 0);
   }
 }
 

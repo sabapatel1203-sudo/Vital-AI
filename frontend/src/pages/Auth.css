@@ -16,8 +16,8 @@
   flex: 1.1;
   position: relative;
   min-height: calc(100vh - 64px);
-  background: radial-gradient(circle at 50% 50%, #290c17 0%, #1a0710 60%, #12040b 100%);
-  border-right: 1px solid rgba(143, 32, 56, 0.3);
+  background: radial-gradient(circle at 50% 50%, #3A2B36 0%, #30232D 60%, #1E151C 100%);
+  border-right: 1px solid rgba(184, 111, 121, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,8 +39,8 @@
   right: 24px;
   padding: 1rem 1.25rem;
   border-radius: var(--radius-md);
-  background: rgba(24, 9, 15, 0.9);
-  border: 1px solid rgba(197, 40, 72, 0.4);
+  background: rgba(48, 35, 45, 0.94);
+  border: 1px solid rgba(184, 111, 121, 0.35);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
   z-index: 20;

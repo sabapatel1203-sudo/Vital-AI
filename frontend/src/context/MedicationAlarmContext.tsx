@@ -313,7 +313,7 @@ export const MedicationAlarmProvider: React.FC<{ children: ReactNode }> = ({ chi
           try {
             new Notification(`⏰ Vitalis Dose Alarm: ${targetMed.name}`, {
               body: `Scheduled Dose: ${targetMed.dosage} (${targetMed.scheduledTime}). ${targetMed.instructions}`,
-              icon: '/favicon.ico',
+              icon: `${import.meta.env.BASE_URL}favicon.svg`,
             });
           } catch {
             // Ignore notification error

@@ -283,5 +283,130 @@ export const DISEASE_CATALOG: DiseaseCondition[] = [
       'What nutritional adjustments would be most effective for my liver health?',
     ],
   },
+  {
+    id: 'chronic-kidney-disease',
+    name: 'Hypertensive Glomerulosclerosis & CKD',
+    icd10: 'ICD-10 N18.1 / I12.9',
+    category: 'Renal & Vascular Disease',
+    primaryOrganId: 'kidneys',
+    primarySystem: 'Urinary & Renal System',
+    overview: 'A long-term condition characterized by progressive loss of renal glomerular filtration efficiency, frequently secondary to sustained systemic arterial hypertension or diabetic microvascular disease.',
+    pathophysiology: 'Intraglomerular capillary hypertension damages podocytes and causes hyaline arteriolosclerosis of afferent/efferent arterioles. Glomerulosclerosis impairs serum waste filtration, leading to urea retention, electrolyte imbalances, and microalbuminuria.',
+    commonSymptoms: [
+      'Asymptomatic in Stage 1 and 2 ("silent renal decline")',
+      'Microscopic or dipstick proteinuria',
+      'Nocturia or changes in urinary concentration frequency',
+      'Peripheral pretibial edema (in advanced stages)',
+      'Subtle fatigue or anemia of chronic disease',
+    ],
+    riskFactors: [
+      'Poorly controlled systemic blood pressure (> 130/80 mmHg)',
+      'Elevated urinary albumin-to-creatinine ratio (uACR > 30 mg/g)',
+      'Excessive dietary sodium (> 2,300 mg daily)',
+      'Recurrent NSAID analgesics usage (decreases renal prostaglandin flow)',
+      'Advanced age and genetic APOL1 risk variants',
+    ],
+    stages: [
+      {
+        stage: 'Stage 1 (Normal / High eGFR with Microalbuminuria)',
+        description: 'eGFR >= 90 mL/min with subtle glomerular basement membrane permeability.',
+        anatomicalImpact: 'Podocyte effacement; afferent arteriolar wall thickening; normal macroscopic kidney size.',
+      },
+      {
+        stage: 'Stage 2 (Mild GFR Reduction)',
+        description: 'eGFR 60-89 mL/min. Nephron loss compensated by hyperfiltration in remaining glomeruli.',
+        anatomicalImpact: 'Progressive mesangial expansion and focal glomerulosclerosis.',
+      },
+      {
+        stage: 'Stage 3 (Moderate Renal Impairment)',
+        description: 'eGFR 30-59 mL/min (3a: 45-59, 3b: 30-44). Metabolic waste accumulation begins.',
+        anatomicalImpact: 'Tubulointerstitial fibrosis; renal cortical thinning evident on diagnostic ultrasound.',
+      },
+    ],
+    establishedTreatments: [
+      {
+        type: 'Pharmacotherapy',
+        title: 'ACE Inhibitors / ARBs (e.g. Lisinopril)',
+        details: 'Dilates efferent arterioles, reducing intraglomerular pressure and halting the progression of glomerulosclerosis and proteinuria.',
+      },
+      {
+        type: 'Lifestyle',
+        title: 'Dietary Sodium Restriction (< 2,000 mg/day)',
+        details: 'Reduces blood volume and capillary hydraulic pressure across glomerular capillary beds.',
+      },
+      {
+        type: 'Monitoring',
+        title: 'Annual eGFR & Urine Microalbumin / Creatinine Ratio (uACR)',
+        details: 'Gold standard surveillance to catch subclinical glomerular permeability years before serum creatinine elevates.',
+      },
+    ],
+    preventionInfo: 'Maintain blood pressure below 120/80 mmHg using renal-protective antihypertensive regimens. Avoid chronic over-the-counter NSAIDs (ibuprofen, naproxen) and stay well-hydrated.',
+    questionsForDoctor: [
+      'How does my current eGFR of 98 mL/min confirm kidney protection under Lisinopril?',
+      'Should I have a spot urine microalbumin test at my next routine annual checkup?',
+      'Are there specific medications or supplements I should avoid to protect my kidneys?',
+    ],
+  },
+  {
+    id: 'lumbar-disc-strain',
+    name: 'Lumbar Intervertebral Disc Desiccation & Strain',
+    icd10: 'ICD-10 M54.5 / M51.36',
+    category: 'Musculoskeletal & Spine',
+    primaryOrganId: 'skeletal',
+    primarySystem: 'Skeletal & Nervous Systems',
+    overview: 'Age- and posture-related structural changes within the fibrocartilaginous spinal cushioning discs (annulus fibrosus and nucleus pulposus), resulting in localized muscular spasm and postural stiffness.',
+    pathophysiology: 'Loss of proteoglycans and water content in the nucleus pulposus reduces disc cushioning height. Mechanical axial loads shift onto the posterior annulus fibrosus, causing broad-based bulging. Without true nerve root compression, symptoms remain axial and myofascial.',
+    commonSymptoms: [
+      'Aching lower back stiffness following prolonged static sitting',
+      'Relief with walking or gentle lumbar extension',
+      'Absence of true dermatomal radicular pain or numbness (true sciatica absent)',
+      'Paravertebral muscular tightness in lumbosacral region',
+    ],
+    riskFactors: [
+      'Sedentary desk ergonomics and lack of spinal movement breaks',
+      'Weakness in core transversus abdominis and gluteal musculature',
+      'Heavy unassisted twisting or deadlifting with rounded lumbar posture',
+      'Genetic collagen structural variations',
+    ],
+    stages: [
+      {
+        stage: 'Stage 1 (Biochemical Disc Desiccation)',
+        description: 'Microscopic loss of disc hydration without contour irregularity.',
+        anatomicalImpact: 'Decreased T2 signal intensity on spinal MRI (darker disc cushion).',
+      },
+      {
+        stage: 'Stage 2 (Broad-Based Annular Bulge)',
+        description: 'Annulus fibrosus extends symmetrically beyond vertebral margins (< 3 mm).',
+        anatomicalImpact: 'Thecal sac and traversing neural foramina remain patent and uncompressed.',
+      },
+      {
+        stage: 'Stage 3 (Focal Herniation / Extrusion)',
+        description: 'Nucleus pulposus herniates through torn annular fibers, touching nerve roots.',
+        anatomicalImpact: 'Direct impingement of exiting nerve roots provoking shooting radicular sciatica.',
+      },
+    ],
+    establishedTreatments: [
+      {
+        type: 'Lifestyle',
+        title: 'Core Stabilization & McGill Big 3 Protocol',
+        details: 'Planks, bird-dogs, and curl-ups build a muscular corset around lumbar vertebrae, reducing intradiscal compressive load by up to 40%.',
+      },
+      {
+        type: 'Lifestyle',
+        title: 'Ergonomic Dynamic Movement Breaks',
+        details: 'Alternating between sit and stand every 45 minutes restores disc nutritional diffusion through fluid imbibition.',
+      },
+      {
+        type: 'Monitoring',
+        title: '3-Tesla Non-Contrast Lumbar Spine MRI',
+        details: 'Provides multi-slice sagittal and axial anatomical slices confirming neural foraminal patency and ruling out cord compression.',
+      },
+    ],
+    preventionInfo: 'Practice spine-sparing hip hinge movement patterns when lifting. Strengthen deep lumbar stabilizers and maintain ergonomic workstation support.',
+    questionsForDoctor: [
+      'Does my L4-L5 disc bulge require any restriction in my current physical exercise routine?',
+      'What specific physical therapy exercises will best support my spine posture?',
+    ],
+  },
 ];
 

@@ -5,8 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(12, 3, 7, 0.85);
-  backdrop-filter: blur(10px);
+  background: rgba(30, 21, 28, 0.90);
+  backdrop-filter: blur(12px);
   padding: 1.5rem;
   animation: backdrop-fade-in 0.2s ease-out;
 }
@@ -18,11 +18,11 @@
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  background: var(--color-bg-surface-base, #18090F);
-  border: 1px solid rgba(143, 32, 56, 0.45);
+  background: var(--color-plum-surface);
+  border: 1px solid rgba(184, 111, 121, 0.35);
   border-radius: 1.25rem;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), 0 0 40px rgba(143, 32, 56, 0.25);
-  color: var(--color-warm-white, #FFF7F7);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), 0 0 40px rgba(184, 111, 121, 0.15);
+  color: var(--color-bone-ivory);
   overflow: hidden;
   animation: dialog-pop-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -32,8 +32,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2rem;
-  border-bottom: 1px solid rgba(143, 32, 56, 0.3);
-  background: rgba(30, 9, 17, 0.95);
+  border-bottom: 1px solid rgba(233, 217, 201, 0.12);
+  background: rgba(48, 35, 45, 0.95);
 }
 
 .med-modal-title-group {
@@ -46,11 +46,12 @@
   width: 44px;
   height: 44px;
   border-radius: 0.75rem;
-  background: rgba(197, 40, 72, 0.15);
-  border: 1px solid rgba(197, 40, 72, 0.4);
+  background: rgba(184, 111, 121, 0.14);
+  border: 1px solid rgba(184, 111, 121, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--color-arterial-rose);
 }
 
 .med-modal-title {
@@ -58,19 +59,19 @@
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #FFF7F7;
+  color: var(--color-bone-ivory);
 }
 
 .med-modal-subtitle {
   font-size: 0.775rem;
-  color: var(--color-muted-pink, #A36B7E);
+  color: var(--color-bone-ivory-muted);
   margin-top: 0.2rem;
 }
 
 .med-modal-close-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #FFF7F7;
+  background: rgba(233, 217, 201, 0.08);
+  border: 1px solid rgba(233, 217, 201, 0.14);
+  color: var(--color-bone-ivory);
   padding: 0.45rem;
   border-radius: 0.5rem;
   cursor: pointer;
@@ -81,7 +82,8 @@
 }
 
 .med-modal-close-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(184, 111, 121, 0.22);
+  border-color: var(--color-arterial-rose);
   transform: scale(1.05);
 }
 
@@ -97,19 +99,19 @@
 /* Hero Countdown Card */
 .med-hero-countdown-card {
   position: relative;
-  background: linear-gradient(135deg, rgba(59, 16, 30, 0.95) 0%, rgba(30, 9, 17, 0.95) 100%);
-  border: 1.5px solid var(--color-heart-red, #C52848);
+  background: linear-gradient(135deg, rgba(56, 43, 54, 0.95) 0%, rgba(48, 35, 45, 0.95) 100%);
+  border: 1.5px solid var(--color-arterial-rose);
   border-radius: 1rem;
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 4px 20px rgba(197, 40, 72, 0.25);
+  box-shadow: 0 4px 20px rgba(184, 111, 121, 0.20);
 }
 
 .med-hero-complete {
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  border-color: rgba(16, 185, 129, 0.5);
-  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(233, 217, 201, 0.35);
+  background: rgba(233, 217, 201, 0.08);
 }
 
 .med-hero-top {
@@ -124,20 +126,20 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.25rem 0.65rem;
-  background: rgba(197, 40, 72, 0.2);
-  border: 1px solid var(--color-heart-red, #C52848);
+  background: rgba(184, 111, 121, 0.2);
+  border: 1px solid var(--color-arterial-rose);
   border-radius: 9999px;
   font-size: 0.675rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #ff99aa;
+  color: var(--color-arterial-rose-hover);
 }
 
 .pulse-indicator {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--color-heart-red, #C52848);
+  background-color: var(--color-arterial-rose);
   animation: pulse-ring 1.5s infinite;
 }
 
@@ -166,7 +168,7 @@
   font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #FFF7F7;
+  color: #E9D9C9;
 }
 
 .med-hero-meta {
@@ -178,7 +180,7 @@
 }
 
 .med-hero-dosage {
-  color: var(--color-heart-red, #C52848);
+  color: var(--color-heart-red, #B86F79);
   font-weight: 700;
 }
 
@@ -188,7 +190,7 @@
 
 .med-hero-instructions {
   font-size: 0.775rem;
-  color: var(--color-warm-white, #FFF7F7);
+  color: var(--color-warm-white, #E9D9C9);
   opacity: 0.9;
   line-height: 1.4;
   margin-top: 0.4rem;
@@ -212,11 +214,11 @@
 .med-hero-timer-value {
   font-size: 1.65rem;
   font-weight: 800;
-  color: var(--color-warm-white, #FFF7F7);
+  color: var(--color-warm-white, #E9D9C9);
   font-feature-settings: 'tnum';
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 12px rgba(197, 40, 72, 0.5);
+  text-shadow: 0 0 12px rgba(184, 111, 121, 0.5);
 }
 
 .med-hero-take-btn {
@@ -236,7 +238,7 @@
   gap: 0.75rem;
   padding: 0.75rem 1rem;
   background: rgba(30, 9, 17, 0.6);
-  border: 1px solid rgba(143, 32, 56, 0.3);
+  border: 1px solid rgba(184, 111, 121, 0.3);
   border-radius: 0.75rem;
 }
 
@@ -267,9 +269,9 @@
 }
 
 .med-tool-pill.active {
-  background: rgba(197, 40, 72, 0.2);
-  border-color: var(--color-heart-red, #C52848);
-  color: #FFF7F7;
+  background: rgba(184, 111, 121, 0.2);
+  border-color: var(--color-heart-red, #B86F79);
+  color: #E9D9C9;
 }
 
 .med-adherence-pill {
@@ -307,14 +309,14 @@
 .med-section-title {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-warm-white, #FFF7F7);
+  color: var(--color-warm-white, #E9D9C9);
 }
 
 /* Add Form */
 .med-add-form {
   padding: 1.25rem;
   background: rgba(30, 9, 17, 0.85);
-  border: 1px solid rgba(143, 32, 56, 0.5);
+  border: 1px solid rgba(184, 111, 121, 0.5);
   border-radius: 0.75rem;
   animation: dialog-pop-in 0.2s ease-out;
 }
@@ -347,20 +349,20 @@
   align-items: center;
   padding: 0.9rem 1.15rem;
   background: rgba(30, 9, 17, 0.5);
-  border: 1px solid rgba(143, 32, 56, 0.25);
+  border: 1px solid rgba(184, 111, 121, 0.25);
   border-radius: 0.75rem;
   transition: all 0.2s;
 }
 
 .med-item-card:hover {
   background: rgba(59, 16, 30, 0.4);
-  border-color: rgba(143, 32, 56, 0.45);
+  border-color: rgba(184, 111, 121, 0.45);
 }
 
 .med-item-card--next {
-  border-color: var(--color-heart-red, #C52848);
+  border-color: var(--color-heart-red, #B86F79);
   background: rgba(59, 16, 30, 0.6);
-  box-shadow: 0 0 16px rgba(197, 40, 72, 0.15);
+  box-shadow: 0 0 16px rgba(184, 111, 121, 0.15);
 }
 
 .med-item-card--taken {
@@ -396,12 +398,12 @@
 .med-item-name {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #FFF7F7;
+  color: #E9D9C9;
 }
 
 .med-item-dosage {
   font-size: 0.825rem;
-  color: var(--color-heart-red, #C52848);
+  color: var(--color-heart-red, #B86F79);
   font-weight: 600;
 }
 
@@ -441,9 +443,9 @@
 
 .med-time-input {
   background: rgba(12, 3, 7, 0.7);
-  border: 1px solid rgba(143, 32, 56, 0.4);
+  border: 1px solid rgba(184, 111, 121, 0.4);
   border-radius: 0.4rem;
-  color: #FFF7F7;
+  color: #E9D9C9;
   font-size: 0.85rem;
   font-weight: 700;
   padding: 0.25rem 0.45rem;
@@ -454,7 +456,7 @@
 
 .med-time-input:focus {
   outline: none;
-  border-color: var(--color-heart-red, #C52848);
+  border-color: var(--color-heart-red, #B86F79);
 }
 
 .med-item-actions {
@@ -479,9 +481,9 @@
 }
 
 .btn-alarm-toggle.active {
-  background: rgba(197, 40, 72, 0.2);
-  border-color: var(--color-heart-red, #C52848);
-  color: #FFF7F7;
+  background: rgba(184, 111, 121, 0.2);
+  border-color: var(--color-heart-red, #B86F79);
+  color: #E9D9C9;
 }
 
 .btn-icon-test,
@@ -499,8 +501,8 @@
 }
 
 .btn-icon-test:hover {
-  background: rgba(197, 40, 72, 0.2);
-  color: #FFF7F7;
+  background: rgba(184, 111, 121, 0.2);
+  color: #E9D9C9;
 }
 
 .btn-icon-delete:hover {

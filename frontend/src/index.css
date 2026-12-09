@@ -1,42 +1,68 @@
 /* ==========================================================================
-   VITALIS AI – Crimson Anatomy Design System
-   Inspired by human blood, myocardial tissue, neural networks & bone osteology
+   VITALIS AI – Dark Anatomical Interface Design System
+   Strict Brand Colour Palette:
+   1. Anatomical Plum: #30232D
+   2. Arterial Rose:   #B86F79
+   3. Bone Ivory:       #E9D9C9
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
 
 :root {
-  /* ── Crimson Anatomy Core Palette ── */
-  --color-bg-burgundy: #18090F;           /* Near-black burgundy background */
-  --color-bg-surface: #220D16;            /* Secondary dark surface */
-  --color-bg-surface-elevated: #2C111D;   /* Elevated panels */
-  --color-oxblood: #3B101E;               /* Deep oxblood */
-  --color-oxblood-light: #52182B;         /* Soft oxblood border / accent */
-  --color-crimson: #8F2038;               /* Anatomical crimson */
-  --color-heart-red: #C52848;             /* Heart arterial red */
-  --color-heart-red-glow: rgba(197, 40, 72, 0.35);
-  --color-brain-rose: #D7839C;            /* Brain / neural rose */
-  --color-soft-tissue: #E8AFBA;           /* Soft tissue pink */
-  --color-warm-white: #FFF7F7;            /* Warm clinical white for high readability */
-  --color-muted-pink: #BFAAB0;            /* Muted gray-pink secondary text */
-  --color-faint-pink: rgba(232, 175, 186, 0.15);
+  /* ── 1. Anatomical Plum Foundations (#30232D) ── */
+  --color-plum-dark: #1E151C;
+  --color-plum-base: #241A22;
+  --color-plum: #30232D;
+  --color-plum-surface: #382B36;
+  --color-plum-elevated: #443441;
+  --color-plum-overlay: rgba(48, 35, 45, 0.92);
 
-  /* Functional Status */
-  --color-success: #4EAA83;               /* Organic biological green */
-  --color-warning: #E6A34A;               /* Amber warning */
-  --color-alert: #C52848;                 /* Critical alert red */
+  /* ── 2. Arterial Rose Interactive (#B86F79) ── */
+  --color-arterial-rose: #B86F79;
+  --color-arterial-rose-hover: #C7828C;
+  --color-arterial-rose-dark: #9E5963;
+  --color-arterial-rose-glow: rgba(184, 111, 121, 0.28);
+  --color-arterial-rose-subtle: rgba(184, 111, 121, 0.14);
+  --color-arterial-rose-border: rgba(184, 111, 121, 0.32);
+
+  /* ── 3. Bone Ivory Typography & Reading Surfaces (#E9D9C9) ── */
+  --color-bone-ivory: #E9D9C9;
+  --color-bone-ivory-muted: rgba(233, 217, 201, 0.72);
+  --color-bone-ivory-faint: rgba(233, 217, 201, 0.45);
+  --color-bone-ivory-border: rgba(233, 217, 201, 0.12);
+  --color-bone-ivory-surface: rgba(233, 217, 201, 0.05);
+
+  /* ── Unified Design Token Aliases ── */
+  --color-bg-burgundy: var(--color-plum);
+  --color-bg-surface: var(--color-plum-surface);
+  --color-bg-surface-elevated: var(--color-plum-elevated);
+  --color-oxblood: var(--color-plum-elevated);
+  --color-oxblood-light: var(--color-arterial-rose-subtle);
+  --color-crimson: var(--color-arterial-rose-dark);
+  --color-heart-red: var(--color-arterial-rose);
+  --color-heart-red-glow: var(--color-arterial-rose-glow);
+  --color-brain-rose: var(--color-arterial-rose-hover);
+  --color-soft-tissue: var(--color-bone-ivory-muted);
+  --color-warm-white: var(--color-bone-ivory);
+  --color-muted-pink: var(--color-bone-ivory-muted);
+  --color-faint-pink: var(--color-arterial-rose-subtle);
+
+  /* Strict Three-Colour Functional Indicators (No external neon/green/amber) */
+  --color-success: var(--color-bone-ivory);
+  --color-warning: var(--color-arterial-rose-hover);
+  --color-alert: var(--color-arterial-rose);
 
   /* Surface borders */
-  --border-subtle: 1px solid rgba(143, 32, 56, 0.28);
-  --border-medium: 1px solid rgba(215, 131, 156, 0.22);
-  --border-bright: 1px solid rgba(197, 40, 72, 0.5);
+  --border-subtle: 1px solid var(--color-bone-ivory-border);
+  --border-medium: 1px solid var(--color-arterial-rose-border);
+  --border-bright: 1px solid var(--color-arterial-rose);
 
-  /* Shadows & Atmospheric Crimson Halos */
-  --shadow-sm: 0 2px 8px rgba(10, 3, 6, 0.4);
-  --shadow-md: 0 8px 24px rgba(10, 3, 6, 0.6);
-  --shadow-lg: 0 16px 48px rgba(10, 3, 6, 0.8);
-  --shadow-crimson-glow: 0 0 32px rgba(197, 40, 72, 0.25);
-  --shadow-rose-glow: 0 0 24px rgba(215, 131, 156, 0.2);
+  /* Restrained Depth Shadows */
+  --shadow-sm: 0 2px 8px rgba(30, 21, 28, 0.5);
+  --shadow-md: 0 8px 24px rgba(30, 21, 28, 0.7);
+  --shadow-lg: 0 16px 48px rgba(30, 21, 28, 0.9);
+  --shadow-crimson-glow: 0 0 24px rgba(184, 111, 121, 0.22);
+  --shadow-rose-glow: 0 0 18px rgba(199, 130, 140, 0.20);
 
   /* Radii */
   --radius-xs: 0.25rem;
@@ -60,8 +86,8 @@
 }
 
 html, body {
-  background-color: var(--color-bg-burgundy);
-  color: var(--color-warm-white);
+  background-color: var(--color-plum);
+  color: var(--color-bone-ivory);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -72,24 +98,24 @@ html, body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 p {
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
 }
 
 a {
-  color: var(--color-brain-rose);
+  color: var(--color-arterial-rose-hover);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
 }
 
 /* ── Button Primitives ── */
@@ -111,41 +137,42 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--color-heart-red);
-  color: #FFF7F7;
-  border-color: rgba(255, 247, 247, 0.2);
-  box-shadow: 0 2px 12px rgba(197, 40, 72, 0.35);
+  background: var(--color-arterial-rose);
+  color: var(--color-plum-dark);
+  border-color: rgba(233, 217, 201, 0.25);
+  box-shadow: 0 2px 10px rgba(184, 111, 121, 0.25);
 }
 
 .btn-primary:hover {
-  background: #dc3155;
-  box-shadow: 0 4px 20px rgba(197, 40, 72, 0.55);
+  background: var(--color-arterial-rose-hover);
+  color: #1A1218;
+  box-shadow: 0 4px 16px rgba(184, 111, 121, 0.40);
   transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background: rgba(82, 24, 43, 0.45);
-  color: var(--color-warm-white);
-  border: 1px solid rgba(215, 131, 156, 0.25);
+  background: rgba(48, 35, 45, 0.75);
+  color: var(--color-bone-ivory);
+  border: 1px solid var(--color-arterial-rose-border);
   backdrop-filter: blur(8px);
 }
 
 .btn-secondary:hover {
-  background: rgba(143, 32, 56, 0.4);
-  border-color: var(--color-brain-rose);
-  color: #fff;
+  background: rgba(184, 111, 121, 0.16);
+  border-color: var(--color-arterial-rose);
+  color: var(--color-bone-ivory);
   transform: translateY(-1px);
 }
 
 .btn-ghost {
   background: transparent;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   border-color: transparent;
 }
 
 .btn-ghost:hover {
-  color: var(--color-warm-white);
-  background: rgba(215, 131, 156, 0.08);
+  color: var(--color-bone-ivory);
+  background: rgba(184, 111, 121, 0.12);
 }
 
 .btn-sm {
@@ -159,7 +186,7 @@ a:hover {
   border-radius: var(--radius-md);
 }
 
-/* ── Badges & Status Tags ── */
+/* ── Badges & Status Tags (Strict Three-Colour Tonal Hierarchy) ── */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -173,38 +200,38 @@ a:hover {
 }
 
 .badge-crimson {
-  background: rgba(197, 40, 72, 0.15);
-  color: var(--color-heart-red);
-  border: 1px solid rgba(197, 40, 72, 0.35);
+  background: rgba(184, 111, 121, 0.18);
+  color: var(--color-arterial-rose-hover);
+  border: 1px solid rgba(184, 111, 121, 0.38);
 }
 
 .badge-rose {
-  background: rgba(215, 131, 156, 0.12);
-  color: var(--color-brain-rose);
-  border: 1px solid rgba(215, 131, 156, 0.3);
+  background: rgba(184, 111, 121, 0.12);
+  color: var(--color-bone-ivory);
+  border: 1px solid rgba(184, 111, 121, 0.28);
 }
 
 .badge-success {
-  background: rgba(78, 170, 131, 0.12);
-  color: var(--color-success);
-  border: 1px solid rgba(78, 170, 131, 0.3);
+  background: rgba(233, 217, 201, 0.12);
+  color: var(--color-bone-ivory);
+  border: 1px solid rgba(233, 217, 201, 0.30);
 }
 
 .badge-warning {
-  background: rgba(230, 163, 74, 0.12);
-  color: var(--color-warning);
-  border: 1px solid rgba(230, 163, 74, 0.3);
+  background: rgba(184, 111, 121, 0.22);
+  color: var(--color-arterial-rose-hover);
+  border: 1px solid rgba(184, 111, 121, 0.45);
 }
 
 .badge-neutral {
-  background: rgba(191, 170, 176, 0.1);
-  color: var(--color-muted-pink);
-  border: 1px solid rgba(191, 170, 176, 0.2);
+  background: rgba(233, 217, 201, 0.06);
+  color: var(--color-bone-ivory-muted);
+  border: 1px solid rgba(233, 217, 201, 0.15);
 }
 
 /* ── Card Surfaces ── */
 .surface-card {
-  background: var(--color-bg-surface);
+  background: var(--color-plum-surface);
   border: var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
@@ -213,12 +240,12 @@ a:hover {
 }
 
 .surface-card:hover {
-  border-color: rgba(215, 131, 156, 0.3);
+  border-color: rgba(184, 111, 121, 0.35);
   box-shadow: var(--shadow-md);
 }
 
 .surface-card-elevated {
-  background: var(--color-bg-surface-elevated);
+  background: var(--color-plum-elevated);
   border: var(--border-medium);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
@@ -229,10 +256,10 @@ a:hover {
 .input-field {
   width: 100%;
   padding: 0.75rem 1rem;
-  background: rgba(34, 13, 22, 0.65);
-  border: 1px solid rgba(143, 32, 56, 0.35);
+  background: rgba(30, 21, 28, 0.75);
+  border: 1px solid rgba(184, 111, 121, 0.30);
   border-radius: var(--radius-sm);
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   font-family: inherit;
   font-size: 0.9rem;
   transition: all var(--transition-fast);
@@ -240,13 +267,13 @@ a:hover {
 
 .input-field:focus {
   outline: none;
-  border-color: var(--color-heart-red);
-  background: rgba(59, 16, 30, 0.8);
-  box-shadow: 0 0 0 3px rgba(197, 40, 72, 0.25);
+  border-color: var(--color-arterial-rose);
+  background: rgba(48, 35, 45, 0.85);
+  box-shadow: 0 0 0 3px rgba(184, 111, 121, 0.20);
 }
 
 .input-field::placeholder {
-  color: rgba(191, 170, 176, 0.45);
+  color: var(--color-bone-ivory-faint);
 }
 
 /* ── Scrollbars ── */
@@ -256,31 +283,36 @@ a:hover {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-burgundy);
+  background: var(--color-plum-dark);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-oxblood-light);
+  background: rgba(184, 111, 121, 0.30);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-crimson);
+  background: var(--color-arterial-rose);
 }
 
 /* ── Keyframe Animations ── */
 @keyframes cardiacPulse {
-  0% { transform: scale(1); filter: drop-shadow(0 0 0px var(--color-heart-red)); }
-  15% { transform: scale(1.08); filter: drop-shadow(0 0 16px var(--color-heart-red)); }
+  0% { transform: scale(1); filter: drop-shadow(0 0 0px var(--color-arterial-rose)); }
+  15% { transform: scale(1.06); filter: drop-shadow(0 0 12px var(--color-arterial-rose)); }
   25% { transform: scale(1); }
-  35% { transform: scale(1.05); filter: drop-shadow(0 0 10px var(--color-heart-red)); }
+  35% { transform: scale(1.04); filter: drop-shadow(0 0 8px var(--color-arterial-rose)); }
   50% { transform: scale(1); }
   100% { transform: scale(1); }
 }
 
 @keyframes neuralGlow {
   0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.9; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeIn {

@@ -21,20 +21,29 @@ import {
   buildCompleteCardiovascularSystem,
   buildCompleteVisceralSystem,
   buildHolographicHumanSilhouette,
+  buildCompleteMuscularSystem,
+  buildCompleteLymphaticSystem,
+  buildCompleteReproductiveSystem,
+  buildCompleteSensorySystem,
+  buildCompleteIntegumentarySystem,
 } from './anatomyEngine';
 import './HumanTwin3D.css';
 
 export type TwinMode = 'avatar' | 'anatomy';
 export type AnatomicalSystem =
   | 'all'
-  | 'cardiovascular'
-  | 'respiratory'
-  | 'nervous'
-  | 'digestive'
-  | 'renal'
   | 'skeletal'
   | 'muscular'
-  | 'endocrine';
+  | 'cardiovascular'
+  | 'respiratory'
+  | 'digestive'
+  | 'nervous'
+  | 'renal'
+  | 'endocrine'
+  | 'lymphatic'
+  | 'reproductive'
+  | 'sensory'
+  | 'integumentary';
 
 interface HumanTwin3DProps {
   mode?: TwinMode;
@@ -57,17 +66,22 @@ interface PinDef {
 }
 
 const ANATOMY_PINS: PinDef[] = [
-  { id: 'brain', label: 'Cerebrum & Cranial Nerves', worldY: 0.08, worldX: 0.10, system: 'nervous' },
-  { id: 'eyes', label: 'Eyes & Optic Pathway', worldY: 0.12, worldX: -0.10, system: 'nervous' },
-  { id: 'thyroid', label: 'Thyroid Gland', worldY: 0.18, worldX: 0.14, system: 'endocrine' },
-  { id: 'heart', label: 'Heart & Great Vessels', worldY: 0.31, worldX: -0.10, system: 'cardiovascular' },
-  { id: 'lungs', label: 'Bilateral Lungs', worldY: 0.28, worldX: 0.24, system: 'respiratory' },
-  { id: 'liver', label: 'Liver & Biliary Tree', worldY: 0.39, worldX: 0.18, system: 'digestive' },
-  { id: 'stomach', label: 'Stomach & Intestines', worldY: 0.43, worldX: -0.16, system: 'digestive' },
-  { id: 'pancreas', label: 'Endocrine Pancreas', worldY: 0.46, worldX: 0.04, system: 'endocrine' },
-  { id: 'kidneys', label: 'Kidneys & Adrenals', worldY: 0.49, worldX: -0.26, system: 'renal' },
-  { id: 'skeletal', label: 'Spine & 12 Rib Pairs', worldY: 0.35, worldX: -0.32, system: 'skeletal' },
-  { id: 'nervous', label: 'Sciatic Nerve & Peripheral Plexus', worldY: 0.65, worldX: 0.20, system: 'nervous' },
+  { id: 'brain', label: 'Cerebrum & Cranial Nerves', worldY: 0.18, worldX: 0.14, system: 'nervous' },
+  { id: 'eyes', label: 'Eyes & Optic Pathway', worldY: 0.23, worldX: -0.14, system: 'sensory' },
+  { id: 'sensory', label: 'Auditory Cochlea & Canals', worldY: 0.25, worldX: 0.24, system: 'sensory' },
+  { id: 'thyroid', label: 'Thyroid & Larynx', worldY: 0.35, worldX: 0.16, system: 'endocrine' },
+  { id: 'lungs', label: 'Bilateral Lungs', worldY: 0.42, worldX: 0.26, system: 'respiratory' },
+  { id: 'heart', label: 'Heart & Great Vessels', worldY: 0.45, worldX: -0.12, system: 'cardiovascular' },
+  { id: 'muscular', label: 'Pectoralis & Myofascia', worldY: 0.40, worldX: -0.32, system: 'muscular' },
+  { id: 'skeletal', label: 'Spine & 12 Rib Pairs', worldY: 0.47, worldX: -0.28, system: 'skeletal' },
+  { id: 'lymphatic', label: 'Spleen & Lymph Nodes', worldY: 0.52, worldX: -0.36, system: 'lymphatic' },
+  { id: 'liver', label: 'Liver & Biliary Tree', worldY: 0.54, worldX: 0.22, system: 'digestive' },
+  { id: 'stomach', label: 'Stomach & Intestines', worldY: 0.57, worldX: -0.18, system: 'digestive' },
+  { id: 'pancreas', label: 'Endocrine Pancreas', worldY: 0.59, worldX: 0.06, system: 'endocrine' },
+  { id: 'kidneys', label: 'Kidneys & Adrenals', worldY: 0.62, worldX: -0.24, system: 'renal' },
+  { id: 'reproductive', label: 'Uterus & Ovaries', worldY: 0.72, worldX: 0.10, system: 'reproductive' },
+  { id: 'nervous', label: 'Sciatic Nerve & Peripheral Plexus', worldY: 0.82, worldX: 0.22, system: 'nervous' },
+  { id: 'integumentary', label: 'Dermal Epidermal Envelope', worldY: 0.90, worldX: -0.22, system: 'integumentary' },
 ];
 
 export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
@@ -226,7 +240,7 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
 
     const loader = new GLTFLoader();
     loader.load(
-      '/models/sarah_mitchell.glb',
+      `${import.meta.env.BASE_URL}models/sarah_mitchell.glb`,
       (gltf) => {
         const s = gltf.scene;
         const bbox = new THREE.Box3().setFromObject(s);
@@ -256,7 +270,7 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
         else setLoadingProgress(85);
       },
       () => {
-        loader.load('/models/human_body.glb', (gltf2) => {
+        loader.load(`${import.meta.env.BASE_URL}models/human_body.glb`, (gltf2) => {
           const s = gltf2.scene;
           const bbox = new THREE.Box3().setFromObject(s);
           const size = new THREE.Vector3();
@@ -323,7 +337,68 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
     anatomyGroup.add(thyroidGroup);
     organs['thyroid'] = thyroidGroup;
 
-    // 5. Holographic Cyber-Medical Bio-Silhouette
+    // 5. Muscular System (Superficial & Deep Myofascial Framework + 467-Muscle Anatomy GLB)
+    const muscularGroup = buildCompleteMuscularSystem();
+    anatomyGroup.add(muscularGroup);
+    organs['muscular'] = muscularGroup;
+
+    // Load authentic 24MB anatomical muscular 3D model (467 individual human muscles!)
+    loader.load(
+      `${import.meta.env.BASE_URL}models/anatomy.glb`,
+      (gltfAnat) => {
+        const s = gltfAnat.scene;
+        s.rotation.x = -Math.PI / 2;
+        const bbox = new THREE.Box3().setFromObject(s);
+        const size = new THREE.Vector3();
+        bbox.getSize(size);
+        const center = new THREE.Vector3();
+        bbox.getCenter(center);
+        const targetHeight = 4.05;
+        const scale = targetHeight / (size.y || 1);
+        s.scale.set(scale, scale, scale);
+        s.position.set(-center.x * scale, -center.y * scale - 0.22, -center.z * scale);
+        s.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            const m = child as THREE.Mesh;
+            m.castShadow = true;
+            if (m.material) {
+              const mat = m.material as THREE.MeshStandardMaterial;
+              mat.roughness = 0.52;
+              mat.metalness = 0.10;
+              mat.transparent = true;
+              mat.opacity = 0.90;
+            }
+          }
+        });
+        muscularGroup.add(s);
+      },
+      undefined,
+      (err) => {
+        console.warn('Procedural muscular system active', err);
+      }
+    );
+
+    // 6. Lymphatic System (Spleen, Thoracic Duct, Lymph Node Basins)
+    const lymphaticGroup = buildCompleteLymphaticSystem();
+    anatomyGroup.add(lymphaticGroup);
+    organs['lymphatic'] = lymphaticGroup;
+
+    // 7. Reproductive System (Uterus, Fallopian Tubes, Ovaries)
+    const reproductiveGroup = buildCompleteReproductiveSystem();
+    anatomyGroup.add(reproductiveGroup);
+    organs['reproductive'] = reproductiveGroup;
+
+    // 8. Sensory System (Auditory Cochlea & Sensory Pathways)
+    const sensoryGroup = buildCompleteSensorySystem();
+    anatomyGroup.add(sensoryGroup);
+    organs['sensory'] = sensoryGroup;
+
+    // 9. Integumentary System (Epidermal / Dermal Skin Layer)
+    const integumentaryGroup = buildCompleteIntegumentarySystem();
+    anatomyGroup.add(integumentaryGroup);
+    organs['integumentary'] = integumentaryGroup;
+
+    // 10. Holographic Cyber-Medical Bio-Silhouette
     const bioSilhouette = buildHolographicHumanSilhouette();
     anatomyGroup.add(bioSilhouette);
 
@@ -493,7 +568,25 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
       const intersects = raycaster.intersectObjects(anatomyGroupRef.current.children, true);
       if (intersects.length > 0) {
         let parent = intersects[0].object.parent;
-        const validOrgans = ['heart', 'lungs', 'brain', 'eyes', 'nervous', 'cardiovascular', 'liver', 'kidneys', 'skeletal', 'stomach', 'pancreas', 'thyroid', 'muscular'];
+        const validOrgans = [
+          'heart',
+          'lungs',
+          'brain',
+          'eyes',
+          'sensory',
+          'nervous',
+          'cardiovascular',
+          'liver',
+          'kidneys',
+          'skeletal',
+          'stomach',
+          'pancreas',
+          'thyroid',
+          'muscular',
+          'lymphatic',
+          'reproductive',
+          'integumentary'
+        ];
         while (parent && parent !== anatomyGroupRef.current && !validOrgans.includes(parent.name)) {
           parent = parent.parent;
         }
@@ -552,19 +645,28 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
       heart: ['all', 'cardiovascular'],
       nervous: ['all', 'nervous'],
       brain: ['all', 'nervous'],
-      eyes: ['all', 'nervous'],
+      eyes: ['all', 'nervous', 'sensory'],
+      sensory: ['all', 'sensory'],
       lungs: ['all', 'respiratory'],
       liver: ['all', 'digestive'],
       stomach: ['all', 'digestive'],
       kidneys: ['all', 'renal'],
       pancreas: ['all', 'endocrine', 'digestive'],
       thyroid: ['all', 'endocrine'],
+      lymphatic: ['all', 'lymphatic'],
+      reproductive: ['all', 'reproductive'],
+      integumentary: ['all', 'integumentary'],
     };
 
     Object.entries(groups).forEach(([name, group]) => {
       const systems = systemMap[name] || ['all'];
-      if (name === 'muscular') {
-        group.visible = activeSystem === 'muscular' || (activeSystem === 'all' && false);
+      if (activeSystem === 'all') {
+        // In "all" mode, hide integumentary and muscular so internal skeleton, brain, nerves, vessels & viscera are crisp and clear
+        if (name === 'integumentary' || name === 'muscular') {
+          group.visible = false;
+        } else {
+          group.visible = true;
+        }
       } else {
         group.visible = systems.includes(activeSystem);
       }
@@ -582,6 +684,7 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
       lungs: [0.8 * factor, 0.2 * factor, 0.6 * factor],
       brain: [0, 0.9 * factor, 0.2 * factor],
       eyes: [0, 0.8 * factor, 0.7 * factor],
+      sensory: [0, 0.7 * factor, 0.5 * factor],
       nervous: [0, 0, -0.2 * factor],
       cardiovascular: [-0.3 * factor, 0.1 * factor, 0.4 * factor],
       liver: [0.9 * factor, -0.1 * factor, 0.7 * factor],
@@ -590,6 +693,10 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
       kidneys: [0, -0.4 * factor, -0.8 * factor],
       skeletal: [0, 0, -0.4 * factor],
       thyroid: [0, 0.6 * factor, 0.6 * factor],
+      muscular: [0, 0, 0.25 * factor],
+      lymphatic: [-0.4 * factor, 0.2 * factor, 0.5 * factor],
+      reproductive: [0, -0.4 * factor, 0.6 * factor],
+      integumentary: [0, 0, 0.4 * factor],
     };
 
     Object.entries(groups).forEach(([name, grp]) => {
@@ -628,6 +735,7 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
     const camFocus: Record<string, [number, number, number]> = {
       brain: [0, 1.6, 2.2],
       eyes: [0, 1.48, 1.6],
+      sensory: [0, 1.48, 1.6],
       nervous: [0, 0.4, 2.8],
       cardiovascular: [-0.05, 0.4, 2.4],
       heart: [-0.1, 0.5, 2.2],
@@ -639,6 +747,9 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
       pancreas: [0, -0.1, 2.1],
       thyroid: [0, 1.05, 1.8],
       muscular: [0, 0.3, 3.6],
+      lymphatic: [-0.1, 0.2, 2.6],
+      reproductive: [0, -0.68, 2.0],
+      integumentary: [0, 0.2, 3.8],
     };
     const pos = camFocus[propSelectedOrganId];
     if (pos) targetCameraPosRef.current.set(...pos);
@@ -695,13 +806,13 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
       {isLoading && (
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'rgba(24, 9, 15, 0.88)',
+          background: 'rgba(30, 21, 28, 0.88)',
           backdropFilter: 'blur(12px)',
           display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center',
           zIndex: 30, color: 'var(--color-warm-white)'
         }}>
-          <div style={{ width: '42px', height: '42px', borderRadius: '50%', border: '3px solid rgba(197, 40, 72, 0.2)', borderTopColor: 'var(--color-heart-red)', animation: 'spin 1s linear infinite', marginBottom: '1rem' }} />
+          <div style={{ width: '42px', height: '42px', borderRadius: '50%', border: '3px solid rgba(184, 111, 121, 0.2)', borderTopColor: 'var(--color-heart-red)', animation: 'spin 1s linear infinite', marginBottom: '1rem' }} />
           <div style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-heart-red)' }}>
             SYNCHRONIZING 3D ANATOMICAL ENGINE...
           </div>
@@ -756,7 +867,7 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
             handleSelect(p.id);
           }}
         >
-          <div className="crimson-pin-dot" style={{ background: 'var(--color-warning)', borderColor: '#FFF7F7', boxShadow: '0 0 12px var(--color-warning)' }} />
+          <div className="crimson-pin-dot" style={{ background: 'var(--color-warning)', borderColor: 'var(--color-bone-ivory)', boxShadow: '0 0 12px var(--color-warning)' }} />
           <span className="crimson-pin-label" style={{ borderColor: 'var(--color-warning)', color: 'var(--color-warning)', fontWeight: 700 }}>
             {p.label}
           </span>
@@ -785,7 +896,21 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
         {currentMode === 'anatomy' && (
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <div className="crimson-twin-system-bar">
-              {(['all', 'skeletal', 'muscular', 'cardiovascular', 'respiratory', 'nervous', 'digestive', 'renal', 'endocrine'] as AnatomicalSystem[]).map((sys) => (
+              {([
+                'all',
+                'skeletal',
+                'muscular',
+                'cardiovascular',
+                'respiratory',
+                'digestive',
+                'nervous',
+                'renal',
+                'endocrine',
+                'reproductive',
+                'lymphatic',
+                'sensory',
+                'integumentary'
+              ] as AnatomicalSystem[]).map((sys) => (
                 <button
                   key={sys}
                   className={`crimson-twin-sys-btn ${activeSystem === sys ? 'active' : ''}`}
@@ -824,8 +949,8 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
             position: 'absolute',
             top: '72px',
             right: '20px',
-            background: 'rgba(34, 13, 22, 0.92)',
-            border: '1px solid rgba(143, 32, 56, 0.45)',
+            background: 'rgba(48, 35, 45, 0.92)',
+            border: '1px solid rgba(184, 111, 121, 0.45)',
             borderRadius: 'var(--radius-md)',
             padding: '1rem',
             backdropFilter: 'blur(16px)',
@@ -947,6 +1072,15 @@ export const HumanTwin3D: React.FC<HumanTwin3DProps> = ({
 
         {/* Viewport Control Buttons */}
         <div className="crimson-twin-controls">
+          {/* Quick Preset Anatomical Views (Coronal Front, Posterior Back, Lateral, Superior) */}
+          <div style={{ display: 'flex', gap: '0.2rem', background: 'rgba(46, 26, 52, 0.88)', padding: '2px', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(242, 232, 216, 0.16)' }}>
+            <button className="crimson-twin-view-btn" onClick={() => setCameraAngle('coronal')} title="Front Coronal View">Front</button>
+            <button className="crimson-twin-view-btn" onClick={() => setCameraAngle('posterior')} title="Back Posterior View">Back</button>
+            <button className="crimson-twin-view-btn" onClick={() => setCameraAngle('sagittal-left')} title="Left Lateral View">Left</button>
+            <button className="crimson-twin-view-btn" onClick={() => setCameraAngle('sagittal-right')} title="Right Lateral View">Right</button>
+            <button className="crimson-twin-view-btn" onClick={() => setCameraAngle('superior')} title="Top Superior View">Top</button>
+          </div>
+
           <button
             className="crimson-twin-ctrl-btn"
             onClick={() => setIsRotating(!isRotating)}

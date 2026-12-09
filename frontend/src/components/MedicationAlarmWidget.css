@@ -1,6 +1,6 @@
 .med-alarm-widget {
-  background: linear-gradient(135deg, rgba(59, 16, 30, 0.75) 0%, rgba(30, 9, 17, 0.85) 100%);
-  border: 1px solid rgba(197, 40, 72, 0.4);
+  background: linear-gradient(135deg, rgba(56, 43, 54, 0.85) 0%, rgba(30, 21, 28, 0.90) 100%);
+  border: 1px solid rgba(184, 111, 121, 0.35);
   border-radius: 0.75rem;
   padding: 0.85rem 1rem;
   margin-bottom: 1rem;
@@ -9,22 +9,22 @@
 }
 
 .med-alarm-widget:hover {
-  border-color: var(--color-heart-red, #C52848);
-  box-shadow: 0 6px 20px rgba(197, 40, 72, 0.25);
+  border-color: var(--color-arterial-rose);
+  box-shadow: 0 6px 20px rgba(184, 111, 121, 0.22);
 }
 
 .med-alarm-widget--alerting {
-  border-color: #ff3366;
-  background: linear-gradient(135deg, rgba(143, 32, 56, 0.85) 0%, rgba(59, 16, 30, 0.95) 100%);
-  box-shadow: 0 0 20px rgba(255, 51, 102, 0.45);
+  border-color: var(--color-arterial-rose);
+  background: linear-gradient(135deg, rgba(68, 52, 65, 0.92) 0%, rgba(48, 35, 45, 0.95) 100%);
+  box-shadow: 0 0 20px rgba(184, 111, 121, 0.35);
 }
 
 .med-alarm-widget--complete {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-color: rgba(16, 185, 129, 0.35);
-  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(233, 217, 201, 0.25);
+  background: rgba(233, 217, 201, 0.05);
 }
 
 .med-alarm-widget--compact {
@@ -45,7 +45,7 @@
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #ff99aa;
+  color: var(--color-arterial-rose-hover);
   text-transform: uppercase;
 }
 
@@ -55,13 +55,13 @@
   gap: 0.3rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-warm-white, #FFF7F7);
+  color: var(--color-bone-ivory);
   font-feature-settings: 'tnum';
   font-variant-numeric: tabular-nums;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(30, 21, 28, 0.65);
   padding: 0.2rem 0.5rem;
   border-radius: 9999px;
-  border: 1px solid rgba(197, 40, 72, 0.3);
+  border: 1px solid rgba(184, 111, 121, 0.3);
 }
 
 .med-alarm-widget__content {
@@ -82,43 +82,44 @@
   width: 32px;
   height: 32px;
   border-radius: 0.5rem;
-  background: rgba(197, 40, 72, 0.15);
-  border: 1px solid rgba(197, 40, 72, 0.35);
+  background: rgba(184, 111, 121, 0.14);
+  border: 1px solid rgba(184, 111, 121, 0.30);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--color-arterial-rose);
   flex-shrink: 0;
 }
 
 .med-alarm-widget__icon--done {
-  background: rgba(16, 185, 129, 0.15);
-  border-color: rgba(16, 185, 129, 0.35);
-  color: #10b981;
+  background: rgba(233, 217, 201, 0.12);
+  border-color: rgba(233, 217, 201, 0.30);
+  color: var(--color-bone-ivory);
 }
 
 .med-alarm-widget__name {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-warm-white, #FFF7F7);
+  color: var(--color-bone-ivory);
   letter-spacing: -0.01em;
 }
 
 .med-alarm-widget__dosage {
-  color: var(--color-heart-red, #C52848);
+  color: var(--color-arterial-rose);
   font-weight: 600;
   font-size: 0.775rem;
 }
 
 .med-alarm-widget__sub {
   font-size: 0.7rem;
-  color: var(--color-muted-pink, #A36B7E);
+  color: var(--color-bone-ivory-muted);
   margin-top: 0.15rem;
 }
 
 .med-alarm-widget__title {
   font-size: 0.825rem;
   font-weight: 700;
-  color: #FFF7F7;
+  color: var(--color-bone-ivory);
 }
 
 .med-alarm-widget__actions {
@@ -137,9 +138,9 @@
 }
 
 .btn-widget-icon {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--color-muted-pink, #A36B7E);
+  background: rgba(233, 217, 201, 0.08);
+  border: 1px solid rgba(233, 217, 201, 0.15);
+  color: var(--color-bone-ivory-muted);
   padding: 0.4rem;
   border-radius: 0.4rem;
   cursor: pointer;
@@ -150,9 +151,9 @@
 }
 
 .btn-widget-icon:hover {
-  background: rgba(197, 40, 72, 0.25);
-  border-color: var(--color-heart-red, #C52848);
-  color: #fff;
+  background: rgba(184, 111, 121, 0.20);
+  border-color: var(--color-arterial-rose);
+  color: var(--color-bone-ivory);
   transform: translateY(-1px);
 }
 

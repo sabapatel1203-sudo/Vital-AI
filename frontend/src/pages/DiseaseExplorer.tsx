@@ -26,7 +26,7 @@ export const DiseaseExplorerPage: React.FC = () => {
   return (
     <div style={{ paddingTop: '70px', minHeight: '100vh', background: 'var(--color-bg-burgundy)', color: 'var(--color-warm-white)' }}>
       {/* Header Banner */}
-      <div style={{ padding: '2rem 2.5rem 1.5rem', background: 'var(--color-bg-surface)', borderBottom: '1px solid rgba(143, 32, 56, 0.25)' }}>
+      <div style={{ padding: '2rem 2.5rem 1.5rem', background: 'var(--color-bg-surface)', borderBottom: '1px solid rgba(184, 111, 121, 0.25)' }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <div className="badge badge-crimson" style={{ marginBottom: '0.4rem' }}>
@@ -43,6 +43,16 @@ export const DiseaseExplorerPage: React.FC = () => {
           <Link to="/twin" className="btn btn-primary">
             <Layers size={16} /> Open 3D Anatomy Lab
           </Link>
+        </div>
+      </div>
+
+      {/* Clinical Education Non-Prognostic Notice */}
+      <div style={{ maxWidth: '1400px', margin: '1rem auto 0', padding: '0 2.5rem' }}>
+        <div style={{ padding: '0.75rem 1.25rem', background: 'rgba(230, 75, 101, 0.1)', border: '1px solid rgba(230, 75, 101, 0.3)', borderRadius: 'var(--radius-sm)', color: 'var(--color-bone-ivory)', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <Info size={16} color="var(--color-arterial-coral)" style={{ flexShrink: 0 }} />
+          <span>
+            <strong>Educational Anatomy Notice:</strong> Illustrated disease progressions and stages represent generalized clinical mechanisms for patient education. They do not constitute an individual prognostic prediction or replace physician assessment.
+          </span>
         </div>
       </div>
 
@@ -71,8 +81,8 @@ export const DiseaseExplorerPage: React.FC = () => {
                   onClick={() => setSelectedCondition(cond)}
                   style={{
                     padding: '1rem',
-                    background: isSelected ? 'rgba(197, 40, 72, 0.2)' : 'var(--color-bg-surface)',
-                    border: `1px solid ${isSelected ? 'var(--color-heart-red)' : 'rgba(143, 32, 56, 0.3)'}`,
+                    background: isSelected ? 'rgba(184, 111, 121, 0.2)' : 'var(--color-bg-surface)',
+                    border: `1px solid ${isSelected ? 'var(--color-heart-red)' : 'rgba(184, 111, 121, 0.3)'}`,
                     borderRadius: 'var(--radius-md)',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
@@ -97,9 +107,9 @@ export const DiseaseExplorerPage: React.FC = () => {
         {/* Right Column: Disease Detail */}
         <main>
           {selectedCondition && (
-            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid rgba(143, 32, 56, 0.3)', borderRadius: 'var(--radius-lg)', padding: '2rem' }}>
+            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid rgba(184, 111, 121, 0.3)', borderRadius: 'var(--radius-lg)', padding: '2rem' }}>
               {/* Header */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', paddingBottom: '1.25rem', borderBottom: '1px solid rgba(143, 32, 56, 0.25)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', paddingBottom: '1.25rem', borderBottom: '1px solid rgba(184, 111, 121, 0.25)' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
                     <span className="badge badge-crimson">{selectedCondition.icd10}</span>
@@ -117,7 +127,7 @@ export const DiseaseExplorerPage: React.FC = () => {
               </div>
 
               {/* Tab Navigation */}
-              <div style={{ display: 'flex', gap: '0.5rem', margin: '1.25rem 0', borderBottom: '1px solid rgba(143, 32, 56, 0.25)', paddingBottom: '0.5rem' }}>
+              <div style={{ display: 'flex', gap: '0.5rem', margin: '1.25rem 0', borderBottom: '1px solid rgba(184, 111, 121, 0.25)', paddingBottom: '0.5rem' }}>
                 <button
                   className={`btn btn-sm ${activeTab === 'overview' ? 'btn-primary' : 'btn-ghost'}`}
                   onClick={() => setActiveTab('overview')}
@@ -156,7 +166,7 @@ export const DiseaseExplorerPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div style={{ padding: '1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+                  <div style={{ padding: '1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                     <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--color-heart-red)', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                       <Activity size={15} /> Biological Pathophysiology & Tissue Impact
                     </h4>
@@ -166,7 +176,7 @@ export const DiseaseExplorerPage: React.FC = () => {
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
-                    <div style={{ padding: '1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+                    <div style={{ padding: '1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                       <h4 style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-warm-white)', marginBottom: '0.65rem' }}>
                         Common Clinical Symptoms
                       </h4>
@@ -177,7 +187,7 @@ export const DiseaseExplorerPage: React.FC = () => {
                       </ul>
                     </div>
 
-                    <div style={{ padding: '1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+                    <div style={{ padding: '1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                       <h4 style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-warm-white)', marginBottom: '0.65rem' }}>
                         Known Epidemiological Risk Factors
                       </h4>
@@ -215,7 +225,7 @@ export const DiseaseExplorerPage: React.FC = () => {
                     ))}
                   </div>
 
-                  <div style={{ marginTop: '1.5rem', padding: '0.75rem 1rem', background: 'rgba(34, 13, 22, 0.85)', borderRadius: 'var(--radius-sm)', fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>
+                  <div style={{ marginTop: '1.5rem', padding: '0.75rem 1rem', background: 'rgba(48, 35, 45, 0.85)', borderRadius: 'var(--radius-sm)', fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>
                     <Info size={13} style={{ display: 'inline', marginRight: '4px' }} />
                     Note: Progression stages are educational visualizations of typical clinical courses and do not predict an individual's personal trajectory without physician evaluation.
                   </div>
@@ -231,7 +241,7 @@ export const DiseaseExplorerPage: React.FC = () => {
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                     {selectedCondition.establishedTreatments.map((tx, i) => (
-                      <div key={i} style={{ padding: '1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+                      <div key={i} style={{ padding: '1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                         <span className="badge badge-crimson" style={{ fontSize: '0.65rem', marginBottom: '0.4rem' }}>{tx.type}</span>
                         <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--color-warm-white)', marginBottom: '0.35rem' }}>
                           {tx.title}
@@ -243,7 +253,7 @@ export const DiseaseExplorerPage: React.FC = () => {
                     ))}
                   </div>
 
-                  <div style={{ marginTop: '1.5rem', padding: '1.25rem', background: 'rgba(78, 170, 131, 0.1)', border: '1px solid rgba(78, 170, 131, 0.3)', borderRadius: 'var(--radius-md)' }}>
+                  <div style={{ marginTop: '1.5rem', padding: '1.25rem', background: 'rgba(184, 111, 121, 0.1)', border: '1px solid rgba(184, 111, 121, 0.3)', borderRadius: 'var(--radius-md)' }}>
                     <h4 style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-success)', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                       <CheckCircle2 size={16} /> Prevention & Health Mastery
                     </h4>
@@ -263,7 +273,7 @@ export const DiseaseExplorerPage: React.FC = () => {
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {selectedCondition.questionsForDoctor.map((q, i) => (
-                      <div key={i} style={{ padding: '1rem 1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(143, 32, 56, 0.25)', fontSize: '0.85rem', color: 'var(--color-warm-white)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <div key={i} style={{ padding: '1rem 1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(184, 111, 121, 0.25)', fontSize: '0.85rem', color: 'var(--color-warm-white)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                         <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'var(--color-heart-red)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, flexShrink: 0 }}>
                           {i + 1}
                         </span>

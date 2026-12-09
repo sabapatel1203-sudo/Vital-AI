@@ -15,8 +15,12 @@ import {
   Layers, 
   Info, 
   Eye,
-  BellRing
+  BellRing,
+  Shield,
+  ScanFace,
+  BookOpen
 } from 'lucide-react';
+import { ANATOMICAL_STRUCTURES } from '../data/anatomyData';
 import { useMedicationAlarm } from '../context/MedicationAlarmContext';
 import MedicationAlarmWidget from '../components/MedicationAlarmWidget';
 import './HumanWorkspace.css';
@@ -25,6 +29,11 @@ interface OrganRecordData {
   id: string;
   name: string;
   system: string;
+  latinName?: string;
+  anatomicalLocation?: string;
+  physiologicalFunction?: string;
+  clinicalSignificance?: string;
+  imagingStudies?: { title: string; modality: string; date: string }[];
   recordedDocCount: number;
   diagnoses: { code: string; title: string; verifiedDate: string; clinician: string }[];
   treatments: { name: string; dosage: string; frequency: string; status: string }[];
@@ -334,6 +343,91 @@ const CLINICAL_ORGAN_RECORDS: Record<string, OrganRecordData> = {
     ],
     aiExplanation: 'AI Twin Insight: Electrophysiological metrics establish normal peripheral axonal conduction across all 31 spinal root segments and lumbosacral plexus.',
   },
+  spleen: {
+    id: 'spleen',
+    name: 'Spleen & Lymphatic Immune Network',
+    system: 'Lymphatic & Immune System',
+    latinName: 'Splen / Systema lymphoideum',
+    anatomicalLocation: 'Left hypochondrium beneath the diaphragm, adjacent to ribs 9–11.',
+    physiologicalFunction: 'Filters senescent erythrocytes, reserves platelets, mounts humoral immune responses against encapsulated bacteria.',
+    clinicalSignificance: 'Evaluated via CBC with peripheral smear, abdominal ultrasound, and contrast CT.',
+    recordedDocCount: 2,
+    diagnoses: [
+      {
+        code: 'ICD-10 D73.9',
+        title: 'Normal Splenic Function & Immune Surveillance',
+        verifiedDate: 'Oct 18, 2026',
+        clinician: 'Dr. James Chen, MD',
+      },
+    ],
+    treatments: [],
+    diagnostics: [
+      { test: 'Total Lymphocyte Count (ALC)', result: '2,140 /µL (Normal immune reserve)', date: 'Oct 18, 2026', refRange: '1,000 - 4,800 /µL' },
+      { test: 'Absolute Platelet Count', result: '248,000 /µL', date: 'Oct 18, 2026', refRange: '150,000 - 400,000 /µL' },
+    ],
+    timelineEvents: [
+      { title: 'Complete Blood Count with Differential', date: 'Oct 18, 2026', summary: 'Normal absolute lymphocyte, monocyte, and platelet counts confirming intact splenic filtration.' },
+    ],
+    aiExplanation: 'AI Twin Insight: Lymphocyte subpopulations and platelet sequestration are within optimal physiological ranges, indicating robust splenic immune function with no hypersplenism or sequestration pathology.',
+  },
+  reproductive: {
+    id: 'reproductive',
+    name: 'Reproductive System (Uterus, Ovaries & Cervix)',
+    system: 'Reproductive System',
+    latinName: 'Uterus / Ovaria / Cervix uteri',
+    anatomicalLocation: 'True pelvis between the bladder and rectum, anchored by broad and round ligaments.',
+    physiologicalFunction: 'Coordinates ovarian folliculogenesis, menstrual cycling, and reproductive endocrine signaling via estrogen and progesterone.',
+    clinicalSignificance: 'Monitored via pelvic ultrasound, Pap smear, serum FSH/LH/estradiol, and cervical HPV screening.',
+    recordedDocCount: 2,
+    diagnoses: [
+      {
+        code: 'ICD-10 N94.6',
+        title: 'Mild Dysmenorrhea (Primary, Managed)',
+        verifiedDate: 'Jul 15, 2026',
+        clinician: 'Dr. Priya Nair, MD (OB/GYN)',
+      },
+    ],
+    treatments: [
+      { name: 'Ibuprofen', dosage: '400 mg PO', frequency: 'PRN Menstrual Days 1-2', status: 'Intermittent' },
+    ],
+    diagnostics: [
+      { test: 'Transvaginal Pelvic Ultrasound', result: 'Normal uterine contour 7.2 × 4.1 cm, endometrial thickness 6 mm (proliferative phase), bilateral ovaries unremarkable', date: 'Jul 15, 2026', refRange: 'Normal morphology' },
+      { test: 'Cervical Cytology (Pap Smear)', result: 'NILM – Negative for Intraepithelial Lesion or Malignancy', date: 'Jul 15, 2026', refRange: 'NILM' },
+    ],
+    timelineEvents: [
+      { title: 'Annual Gynecological Examination', date: 'Jul 15, 2026', summary: 'Normal pelvic anatomy. Cervical screening negative. Ovarian reserve appropriate for age.' },
+    ],
+    aiExplanation: 'AI Twin Insight: Reproductive endocrine axis is intact with normal ovulatory cycling. Uterine morphology and cervical cytology are unremarkable with zero dysplastic changes.',
+  },
+  integumentary: {
+    id: 'integumentary',
+    name: 'Integumentary System (Skin, Hair & Nails)',
+    system: 'Integumentary System',
+    latinName: 'Integumentum commune',
+    anatomicalLocation: 'Entire body surface encompassing epidermis, dermis, subcutaneous tissue, hair follicles, sebaceous and eccrine glands.',
+    physiologicalFunction: 'Largest organ system providing barrier protection, thermoregulation, UV defense via melanin, vitamin D synthesis, and tactile sensation.',
+    clinicalSignificance: 'Assessed by dermatological examination, dermoscopy, biopsy for suspicious lesions, and UV exposure history.',
+    recordedDocCount: 1,
+    diagnoses: [
+      {
+        code: 'ICD-10 L70.0',
+        title: 'Mild Hormonal Acne Vulgaris (Resolved)',
+        verifiedDate: 'Mar 22, 2026',
+        clinician: 'Dr. Lisa Park, MD (Dermatology)',
+      },
+    ],
+    treatments: [
+      { name: 'Topical Adapalene 0.1% Gel', dosage: 'Apply nightly', frequency: 'Nightly (Completed Course)', status: 'Completed' },
+    ],
+    diagnostics: [
+      { test: 'Full-Body Dermatoscopic Mole Mapping', result: '42 benign melanocytic nevi cataloged, zero atypical lesions', date: 'Mar 22, 2026', refRange: 'No suspicious criteria (ABCDE negative)' },
+      { test: 'Serum 25-Hydroxyvitamin D', result: '38 ng/mL (Sufficient)', date: 'Oct 18, 2026', refRange: '30 - 100 ng/mL' },
+    ],
+    timelineEvents: [
+      { title: 'Annual Dermatology Skin Check', date: 'Mar 22, 2026', summary: 'Full-body dermoscopy performed. All nevi symmetrical with regular borders. UV protective sunscreen counseling provided.' },
+    ],
+    aiExplanation: 'AI Twin Insight: Complete mole mapping reveals zero melanoma-suspicious structures. Vitamin D levels confirm healthy cutaneous synthesis without excessive UV exposure risk.',
+  },
 };
 
 export const HumanWorkspacePage: React.FC = () => {
@@ -343,6 +437,7 @@ export const HumanWorkspacePage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const activeRecord = selectedOrganId ? CLINICAL_ORGAN_RECORDS[selectedOrganId] : null;
+  const structureInfo = selectedOrganId ? ANATOMICAL_STRUCTURES[selectedOrganId] : null;
 
   const organList = [
     { id: 'heart', name: 'Cardiovascular Core', system: 'Circulatory', count: 5, icon: Heart },
@@ -357,6 +452,9 @@ export const HumanWorkspacePage: React.FC = () => {
     { id: 'stomach', name: 'Gastric System', system: 'Digestive', count: 2, icon: Activity },
     { id: 'pancreas', name: 'Endocrine Pancreas', system: 'Endocrine', count: 2, icon: Sparkles },
     { id: 'thyroid', name: 'Thyroid Gland', system: 'Endocrine', count: 1, icon: Activity },
+    { id: 'spleen', name: 'Spleen & Lymphatic', system: 'Lymphatic', count: 2, icon: Shield },
+    { id: 'reproductive', name: 'Reproductive Organs', system: 'Reproductive', count: 2, icon: Activity },
+    { id: 'integumentary', name: 'Skin & Integumentary', system: 'Integumentary', count: 1, icon: ScanFace },
   ];
 
   const filteredOrgans = organList.filter(
@@ -469,6 +567,35 @@ export const HumanWorkspacePage: React.FC = () => {
               {/* Dynamic Next Dose Alarm Widget */}
               <MedicationAlarmWidget compact={true} />
 
+              {/* Anatomical Reference & Function */}
+              {structureInfo && (
+                <div className="workspace-record-group" style={{ background: 'var(--color-bg-surface-elevated)', padding: '0.85rem', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(242, 232, 216, 0.12)' }}>
+                  <div className="workspace-group-heading" style={{ color: 'var(--color-bone-ivory)', marginBottom: '0.5rem' }}>
+                    <BookOpen size={14} color="var(--color-heart-red)" /> Anatomical Reference & Physiological Function
+                  </div>
+                  {structureInfo.latinName && (
+                    <div style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)', marginBottom: '0.35rem' }}>
+                      <strong style={{ color: 'var(--color-bone-ivory)' }}>Latin Name:</strong> <em>{structureInfo.latinName}</em>
+                    </div>
+                  )}
+                  {structureInfo.location && (
+                    <div style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)', marginBottom: '0.35rem', lineHeight: 1.4 }}>
+                      <strong style={{ color: 'var(--color-bone-ivory)' }}>Location:</strong> {structureInfo.location}
+                    </div>
+                  )}
+                  {structureInfo.function && (
+                    <div style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)', marginBottom: '0.35rem', lineHeight: 1.4 }}>
+                      <strong style={{ color: 'var(--color-bone-ivory)' }}>Physiological Function:</strong> {structureInfo.function}
+                    </div>
+                  )}
+                  {structureInfo.clinicalSignificance && (
+                    <div style={{ fontSize: '0.725rem', color: 'var(--color-muted-pink)', opacity: 0.9, lineHeight: 1.4, borderTop: '1px solid rgba(242, 232, 216, 0.08)', paddingTop: '0.35rem' }}>
+                      <strong style={{ color: 'var(--color-heart-red)' }}>Clinical Relevance:</strong> {structureInfo.clinicalSignificance}
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* 1. Documented Clinical Diagnoses */}
               <div className="workspace-record-group">
                 <div className="workspace-group-heading">
@@ -577,9 +704,9 @@ export const HumanWorkspacePage: React.FC = () => {
               </div>
 
               {/* 6. Contextual Action Suite */}
-              <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(143, 32, 56, 0.25)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(184, 111, 121, 0.25)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <a
-                  href="/reports"
+                  href={`${import.meta.env.BASE_URL}reports`}
                   className="btn btn-secondary btn-sm"
                   style={{ justifyContent: 'space-between' }}
                 >
@@ -587,7 +714,7 @@ export const HumanWorkspacePage: React.FC = () => {
                   <span>→</span>
                 </a>
                 <a
-                  href="/explorer"
+                  href={`${import.meta.env.BASE_URL}explorer`}
                   className="btn btn-secondary btn-sm"
                   style={{ justifyContent: 'space-between' }}
                 >
@@ -595,7 +722,7 @@ export const HumanWorkspacePage: React.FC = () => {
                   <span>→</span>
                 </a>
                 <a
-                  href="/assistant"
+                  href={`${import.meta.env.BASE_URL}assistant`}
                   className="btn btn-secondary btn-sm"
                   style={{ justifyContent: 'space-between' }}
                 >
@@ -603,7 +730,7 @@ export const HumanWorkspacePage: React.FC = () => {
                   <span>→</span>
                 </a>
                 <a
-                  href="/imaging"
+                  href={`${import.meta.env.BASE_URL}imaging`}
                   className="btn btn-secondary btn-sm"
                   style={{ justifyContent: 'space-between' }}
                 >

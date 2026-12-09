@@ -26,37 +26,6 @@ export const AuthContext = createContext<AuthContextType>({
   logout: () => {},
 });
 
-// Mock user database for prototype
-const MOCK_USERS: Record<string, { password: string; user: User }> = {
-  'patient@vitalis.ai': {
-    password: 'patient123',
-    user: {
-      id: 'u-patient-001',
-      email: 'patient@vitalis.ai',
-      name: 'Sarah Mitchell',
-      role: 'patient',
-    },
-  },
-  'doctor@vitalis.ai': {
-    password: 'doctor123',
-    user: {
-      id: 'u-doctor-001',
-      email: 'doctor@vitalis.ai',
-      name: 'Dr. James Chen',
-      role: 'doctor',
-    },
-  },
-  'researcher@vitalis.ai': {
-    password: 'research123',
-    user: {
-      id: 'u-research-001',
-      email: 'researcher@vitalis.ai',
-      name: 'Dr. Aisha Patel',
-      role: 'researcher',
-    },
-  },
-};
-
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -74,17 +43,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsLoading(false);
   }, []);
 
-  const login = useCallback(async (email: string, _password: string): Promise<boolean> => {
-    // Simulate network delay
-    await new Promise((r) => setTimeout(r, 600));
-    const entry = MOCK_USERS[email.toLowerCase()];
-    if (entry && entry.password === _password) {
-      setUser(entry.user);
-      localStorage.setItem('vitalis_auth_user', JSON.stringify(entry.user));
-      return true;
-    }
-    return false;
-  }, []);
+  const login = useCallback(async (_email: string, _password: string): Promise<boolean> => false, []);
 
   const register = useCallback(
     async (name: string, email: string, _password: string, role: UserRole): Promise<boolean> => {

@@ -52,7 +52,7 @@ export const MedicalReportsPage: React.FC = () => {
   return (
     <div style={{ paddingTop: '70px', minHeight: '100vh', background: 'var(--color-bg-burgundy)', color: 'var(--color-warm-white)' }}>
       {/* Top Banner */}
-      <div style={{ padding: '2rem 2.5rem 1.5rem', borderBottom: '1px solid rgba(143, 32, 56, 0.25)', background: 'var(--color-bg-surface)' }}>
+      <div style={{ padding: '2rem 2.5rem 1.5rem', borderBottom: '1px solid rgba(233, 217, 201, 0.12)', background: 'var(--color-plum-surface)' }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <div className="badge badge-crimson" style={{ marginBottom: '0.4rem' }}>
@@ -83,8 +83,8 @@ export const MedicalReportsPage: React.FC = () => {
 
       {uploadSuccess && (
         <div style={{ maxWidth: '1400px', margin: '1rem auto 0', padding: '0 2.5rem' }}>
-          <div style={{ padding: '0.85rem 1.25rem', background: 'rgba(78, 170, 131, 0.15)', border: '1px solid var(--color-success)', borderRadius: 'var(--radius-sm)', color: '#8de8c1', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <CheckCircle2 size={16} /> Document uploaded successfully! Report image loaded and clinical findings connected to your 3D digital twin.
+          <div style={{ padding: '0.85rem 1.25rem', background: 'rgba(184, 111, 121, 0.15)', border: '1px solid var(--color-arterial-rose)', borderRadius: 'var(--radius-sm)', color: 'var(--color-bone-ivory)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <CheckCircle2 size={16} color="var(--color-arterial-rose)" /> Document uploaded successfully! Report image loaded and clinical findings connected to your 3D digital twin.
           </div>
         </div>
       )}
@@ -118,8 +118,8 @@ export const MedicalReportsPage: React.FC = () => {
                   }}
                   style={{
                     padding: '1rem',
-                    background: isSelected ? 'rgba(197, 40, 72, 0.2)' : 'var(--color-bg-surface)',
-                    border: `1px solid ${isSelected ? 'var(--color-heart-red)' : 'rgba(143, 32, 56, 0.3)'}`,
+                    background: isSelected ? 'rgba(184, 111, 121, 0.2)' : 'var(--color-bg-surface)',
+                    border: `1px solid ${isSelected ? 'var(--color-heart-red)' : 'rgba(184, 111, 121, 0.3)'}`,
                     borderRadius: 'var(--radius-md)',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
@@ -148,10 +148,10 @@ export const MedicalReportsPage: React.FC = () => {
         {/* Right Column: Active Report & View Mode Tabs */}
         <main>
           {selectedReport && (
-            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid rgba(143, 32, 56, 0.3)', borderRadius: 'var(--radius-lg)', padding: '2rem' }}>
+            <div style={{ background: 'var(--color-bg-surface)', border: '1px solid rgba(184, 111, 121, 0.3)', borderRadius: 'var(--radius-lg)', padding: '2rem' }}>
               
               {/* Header Controls & View Mode Toggle */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(143, 32, 56, 0.25)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(184, 111, 121, 0.25)' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
                     <span className="badge badge-crimson">{selectedReport.category}</span>
@@ -168,7 +168,7 @@ export const MedicalReportsPage: React.FC = () => {
 
                 <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
                   {/* Mode Selector: AI Explanation vs Original Scanned Document */}
-                  <div style={{ display: 'inline-flex', background: 'rgba(24, 9, 15, 0.85)', padding: '3px', borderRadius: 'var(--radius-full)', border: '1px solid rgba(143, 32, 56, 0.4)' }}>
+                  <div style={{ display: 'inline-flex', background: 'rgba(30, 21, 28, 0.85)', padding: '3px', borderRadius: 'var(--radius-full)', border: '1px solid rgba(184, 111, 121, 0.4)' }}>
                     <button
                       className={`btn btn-sm ${viewMode === 'ai' ? 'btn-primary' : 'btn-ghost'}`}
                       onClick={() => setViewMode('ai')}
@@ -206,7 +206,7 @@ export const MedicalReportsPage: React.FC = () => {
                     <div style={{ overflowX: 'auto' }}>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.825rem' }}>
                         <thead>
-                          <tr style={{ borderBottom: '2px solid rgba(143, 32, 56, 0.3)', color: 'var(--color-muted-pink)', textAlign: 'left' }}>
+                          <tr style={{ borderBottom: '2px solid rgba(184, 111, 121, 0.3)', color: 'var(--color-muted-pink)', textAlign: 'left' }}>
                             <th style={{ padding: '0.6rem' }}>Biomarker / Finding</th>
                             <th style={{ padding: '0.6rem' }}>Measured Value</th>
                             <th style={{ padding: '0.6rem' }}>Reference Range</th>
@@ -216,7 +216,7 @@ export const MedicalReportsPage: React.FC = () => {
                         </thead>
                         <tbody>
                           {selectedReport.findings.map((f, i) => (
-                            <tr key={i} style={{ borderBottom: '1px solid rgba(143, 32, 56, 0.15)' }}>
+                            <tr key={i} style={{ borderBottom: '1px solid rgba(184, 111, 121, 0.15)' }}>
                               <td style={{ padding: '0.65rem', fontWeight: 700, color: 'var(--color-warm-white)' }}>{f.name}</td>
                               <td style={{ padding: '0.65rem', fontWeight: 700 }}>
                                 {f.value} <span style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>{f.unit}</span>
@@ -244,7 +244,7 @@ export const MedicalReportsPage: React.FC = () => {
                         <Sparkles size={16} color="var(--color-brain-rose)" /> AI Clinical Translation
                       </h3>
 
-                      <div style={{ display: 'inline-flex', background: 'rgba(24, 9, 15, 0.8)', padding: '3px', borderRadius: 'var(--radius-full)', border: '1px solid rgba(143, 32, 56, 0.4)' }}>
+                      <div style={{ display: 'inline-flex', background: 'rgba(30, 21, 28, 0.8)', padding: '3px', borderRadius: 'var(--radius-full)', border: '1px solid rgba(184, 111, 121, 0.4)' }}>
                         <button
                           className={`btn btn-sm ${explanationLevel === 'simple' ? 'btn-primary' : 'btn-ghost'}`}
                           onClick={() => setExplanationLevel('simple')}
@@ -269,14 +269,14 @@ export const MedicalReportsPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div style={{ background: 'rgba(24, 9, 15, 0.6)', border: '1px solid rgba(143, 32, 56, 0.35)', borderRadius: 'var(--radius-md)', padding: '1.5rem', whiteSpace: 'pre-line', fontSize: '0.85rem', lineHeight: 1.7, color: 'var(--color-warm-white)' }}>
+                    <div style={{ background: 'rgba(30, 21, 28, 0.6)', border: '1px solid rgba(184, 111, 121, 0.35)', borderRadius: 'var(--radius-md)', padding: '1.5rem', whiteSpace: 'pre-line', fontSize: '0.85rem', lineHeight: 1.7, color: 'var(--color-warm-white)' }}>
                       {selectedReport.explanations[explanationLevel]}
                     </div>
                   </div>
 
                   {/* Recommendations & Questions */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginTop: '1.5rem' }}>
-                    <div style={{ background: 'rgba(24, 9, 15, 0.4)', border: '1px solid rgba(143, 32, 56, 0.25)', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
+                    <div style={{ background: 'rgba(30, 21, 28, 0.4)', border: '1px solid rgba(184, 111, 121, 0.25)', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
                       <h4 style={{ fontSize: '0.85rem', fontWeight: 700, margin: '0 0 0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--color-brain-rose)' }}>
                         <CheckCircle2 size={15} /> Actionable Next Steps
                       </h4>
@@ -287,7 +287,7 @@ export const MedicalReportsPage: React.FC = () => {
                       </ul>
                     </div>
 
-                    <div style={{ background: 'rgba(24, 9, 15, 0.4)', border: '1px solid rgba(143, 32, 56, 0.25)', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
+                    <div style={{ background: 'rgba(30, 21, 28, 0.4)', border: '1px solid rgba(184, 111, 121, 0.25)', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
                       <h4 style={{ fontSize: '0.85rem', fontWeight: 700, margin: '0 0 0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--color-warning)' }}>
                         <HelpCircle size={15} /> Questions for Your Doctor
                       </h4>
@@ -308,8 +308,8 @@ export const MedicalReportsPage: React.FC = () => {
                   {uploadedDocUrl ? (
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid #DDD', paddingBottom: '0.5rem' }}>
-                        <strong style={{ color: '#8F2038' }}>USER UPLOADED MEDICAL RECORD SCAN</strong>
-                        <button className="btn btn-secondary btn-sm" onClick={() => setUploadedDocUrl(null)} style={{ color: '#8F2038', borderColor: '#8F2038' }}>
+                        <strong style={{ color: '#B86F79' }}>USER UPLOADED MEDICAL RECORD SCAN</strong>
+                        <button className="btn btn-secondary btn-sm" onClick={() => setUploadedDocUrl(null)} style={{ color: '#B86F79', borderColor: '#B86F79' }}>
                           Clear Upload & Return to Verified Report
                         </button>
                       </div>
@@ -318,9 +318,9 @@ export const MedicalReportsPage: React.FC = () => {
                   ) : (
                     <>
                       {/* Hospital / Laboratory Header */}
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #8F2038', paddingBottom: '1.25rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #B86F79', paddingBottom: '1.25rem' }}>
                         <div>
-                          <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#8F2038', letterSpacing: '-0.02em' }}>
+                          <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#B86F79', letterSpacing: '-0.02em' }}>
                             {selectedReport.facility.toUpperCase()}
                           </div>
                           <div style={{ fontSize: '0.75rem', color: '#684F57', marginTop: '0.15rem' }}>
@@ -339,10 +339,10 @@ export const MedicalReportsPage: React.FC = () => {
                             COLLECTED: {selectedReport.date} 07:45 AM
                           </div>
                           <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', justifyContent: 'flex-end' }}>
-                            <button className="btn btn-secondary btn-sm" onClick={() => window.print()} style={{ color: '#8F2038', borderColor: '#8F2038', fontSize: '0.7rem' }}>
+                            <button className="btn btn-secondary btn-sm" onClick={() => window.print()} style={{ color: '#B86F79', borderColor: '#B86F79', fontSize: '0.7rem' }}>
                               <Printer size={12} /> Print
                             </button>
-                            <button className="btn btn-secondary btn-sm" style={{ color: '#8F2038', borderColor: '#8F2038', fontSize: '0.7rem' }}>
+                            <button className="btn btn-secondary btn-sm" style={{ color: '#B86F79', borderColor: '#B86F79', fontSize: '0.7rem' }}>
                               <Download size={12} /> Download PDF
                             </button>
                           </div>
@@ -371,7 +371,7 @@ export const MedicalReportsPage: React.FC = () => {
 
                       {/* Official Lab Raw Findings Table */}
                       <div style={{ marginTop: '1.25rem' }}>
-                        <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#8F2038', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+                        <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#B86F79', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                           TEST RESULTS & REFERENCE RANGES
                         </div>
                         <pre style={{ margin: 0, padding: '1.25rem', background: '#FDFBFC', border: '1px solid #E4D5DA', borderRadius: '4px', fontFamily: 'Courier New, monospace', fontSize: '0.775rem', lineHeight: 1.6, color: '#1C0C14', overflowX: 'auto', whiteSpace: 'pre' }}>
@@ -386,7 +386,7 @@ export const MedicalReportsPage: React.FC = () => {
                           <div style={{ fontFamily: 'monospace' }}>SECURE TRANSMISSION SHA-256: 8492-F9C1-D208-4092</div>
                         </div>
                         <div style={{ textAlign: 'right' }}>
-                          <div style={{ fontFamily: 'Brush Script MT, cursive', fontSize: '1.5rem', color: '#8F2038' }}>
+                          <div style={{ fontFamily: 'Brush Script MT, cursive', fontSize: '1.5rem', color: '#B86F79' }}>
                             {selectedReport.clinician.split(' ')[1]} {selectedReport.clinician.split(' ')[2] || ''}
                           </div>
                           <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#1A0C12' }}>

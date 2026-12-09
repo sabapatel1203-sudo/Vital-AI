@@ -90,7 +90,7 @@ export const DoctorWorkspacePage: React.FC = () => {
   return (
     <div style={{ paddingTop: '64px', minHeight: '100vh', background: 'var(--color-bg-burgundy)', color: 'var(--color-warm-white)', display: 'flex', flexDirection: 'column' }}>
       {/* ── Top Clinician Header ── */}
-      <header style={{ padding: '1.25rem 2.5rem', background: 'var(--color-bg-surface)', borderBottom: '1px solid rgba(143, 32, 56, 0.25)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <header style={{ padding: '1.25rem 2.5rem', background: 'var(--color-bg-surface)', borderBottom: '1px solid rgba(184, 111, 121, 0.25)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-sm)', background: 'linear-gradient(135deg, var(--color-heart-red), var(--color-crimson))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', fontWeight: 800 }}>
             JC
@@ -116,7 +116,7 @@ export const DoctorWorkspacePage: React.FC = () => {
       {/* ── Workspace 2-Column Split ── */}
       <div style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 140px)' }}>
         {/* Left: Patient Roster & Search */}
-        <aside style={{ width: '320px', background: 'rgba(34, 13, 22, 0.85)', borderRight: '1px solid rgba(143, 32, 56, 0.25)', padding: '1.25rem', display: 'flex', flexDirection: 'column' }}>
+        <aside style={{ width: '320px', background: 'rgba(48, 35, 45, 0.85)', borderRight: '1px solid rgba(184, 111, 121, 0.25)', padding: '1.25rem', display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-brain-rose)', marginBottom: '0.75rem' }}>
             Authorized Patient Roster
           </div>
@@ -143,8 +143,8 @@ export const DoctorWorkspacePage: React.FC = () => {
                   style={{
                     padding: '0.85rem',
                     borderRadius: 'var(--radius-sm)',
-                    background: isSelected ? 'rgba(197, 40, 72, 0.2)' : 'var(--color-bg-surface-elevated)',
-                    border: `1px solid ${isSelected ? 'var(--color-heart-red)' : 'rgba(143, 32, 56, 0.25)'}`,
+                    background: isSelected ? 'rgba(184, 111, 121, 0.2)' : 'var(--color-bg-surface-elevated)',
+                    border: `1px solid ${isSelected ? 'var(--color-heart-red)' : 'rgba(184, 111, 121, 0.25)'}`,
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                   }}
@@ -172,7 +172,7 @@ export const DoctorWorkspacePage: React.FC = () => {
         {/* Right: Selected Patient Clinical Detail Area */}
         <main style={{ flex: 1, padding: '2rem 2.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           {/* Patient Header Banner */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.25rem 1.75rem', background: 'var(--color-bg-surface)', border: '1px solid rgba(143, 32, 56, 0.3)', borderRadius: 'var(--radius-lg)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.25rem 1.75rem', background: 'var(--color-bg-surface)', border: '1px solid rgba(184, 111, 121, 0.3)', borderRadius: 'var(--radius-lg)' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: 0 }}>{selectedPatient.name}</h2>
@@ -197,7 +197,7 @@ export const DoctorWorkspacePage: React.FC = () => {
           </div>
 
           {/* Clinician Action Tabs */}
-          <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid rgba(143, 32, 56, 0.25)', paddingBottom: '0.5rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', borderBottom: '1px solid rgba(184, 111, 121, 0.25)', paddingBottom: '0.5rem', flexWrap: 'wrap' }}>
             <button
               className={`btn btn-sm ${activeTab === 'chart' ? 'btn-primary' : 'btn-ghost'}`}
               onClick={() => setActiveTab('chart')}
@@ -242,7 +242,7 @@ export const DoctorWorkspacePage: React.FC = () => {
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.825rem' }}>
                     <thead>
-                      <tr style={{ borderBottom: '2px solid rgba(143, 32, 56, 0.3)', color: 'var(--color-muted-pink)', textAlign: 'left' }}>
+                      <tr style={{ borderBottom: '2px solid rgba(184, 111, 121, 0.3)', color: 'var(--color-muted-pink)', textAlign: 'left' }}>
                         <th style={{ padding: '0.5rem' }}>Analyte</th>
                         <th style={{ padding: '0.5rem' }}>Value</th>
                         <th style={{ padding: '0.5rem' }}>Reference</th>
@@ -250,25 +250,25 @@ export const DoctorWorkspacePage: React.FC = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr style={{ borderBottom: '1px solid rgba(143, 32, 56, 0.15)' }}>
+                      <tr style={{ borderBottom: '1px solid rgba(184, 111, 121, 0.15)' }}>
                         <td style={{ padding: '0.55rem', fontWeight: 600 }}>LDL-C (Calculated)</td>
                         <td style={{ padding: '0.55rem', fontWeight: 700 }}>104 mg/dL</td>
                         <td style={{ padding: '0.55rem', color: 'var(--color-muted-pink)' }}>&lt; 100</td>
                         <td style={{ padding: '0.55rem' }}><span className="badge badge-warning">Borderline</span></td>
                       </tr>
-                      <tr style={{ borderBottom: '1px solid rgba(143, 32, 56, 0.15)' }}>
+                      <tr style={{ borderBottom: '1px solid rgba(184, 111, 121, 0.15)' }}>
                         <td style={{ padding: '0.55rem', fontWeight: 600 }}>HDL-C Cholesterol</td>
                         <td style={{ padding: '0.55rem', fontWeight: 700 }}>56 mg/dL</td>
                         <td style={{ padding: '0.55rem', color: 'var(--color-muted-pink)' }}>&gt; 50</td>
                         <td style={{ padding: '0.55rem' }}><span className="badge badge-success">Normal</span></td>
                       </tr>
-                      <tr style={{ borderBottom: '1px solid rgba(143, 32, 56, 0.15)' }}>
+                      <tr style={{ borderBottom: '1px solid rgba(184, 111, 121, 0.15)' }}>
                         <td style={{ padding: '0.55rem', fontWeight: 600 }}>hs-CRP (Cardio Risk)</td>
                         <td style={{ padding: '0.55rem', fontWeight: 700 }}>0.8 mg/L</td>
                         <td style={{ padding: '0.55rem', color: 'var(--color-muted-pink)' }}>&lt; 1.0</td>
                         <td style={{ padding: '0.55rem' }}><span className="badge badge-success">Optimal</span></td>
                       </tr>
-                      <tr style={{ borderBottom: '1px solid rgba(143, 32, 56, 0.15)' }}>
+                      <tr style={{ borderBottom: '1px solid rgba(184, 111, 121, 0.15)' }}>
                         <td style={{ padding: '0.55rem', fontWeight: 600 }}>eGFR (CKD-EPI)</td>
                         <td style={{ padding: '0.55rem', fontWeight: 700 }}>98 mL/min</td>
                         <td style={{ padding: '0.55rem', color: 'var(--color-muted-pink)' }}>&gt; 90</td>
@@ -292,13 +292,13 @@ export const DoctorWorkspacePage: React.FC = () => {
                   Active Prescriptions
                 </h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                  <div style={{ padding: '0.75rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+                  <div style={{ padding: '0.75rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                     <div style={{ fontWeight: 700 }}>Lisinopril 10 mg Tablet</div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)', marginTop: '0.2rem' }}>
                       Sig: 1 tab PO daily in AM • Indication: Primary Hypertension • Disp: #90 (3 Refills)
                     </div>
                   </div>
-                  <div style={{ padding: '0.75rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+                  <div style={{ padding: '0.75rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                     <div style={{ fontWeight: 700 }}>Atorvastatin Calcium 20 mg</div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)', marginTop: '0.2rem' }}>
                       Sig: 1 tab PO nightly • Indication: Hyperlipidemia • Disp: #90 (3 Refills)
@@ -312,7 +312,7 @@ export const DoctorWorkspacePage: React.FC = () => {
           {/* TAB 2: Synchronized 3D Anatomy with Clinical Annotations */}
           {activeTab === 'anatomy' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div style={{ height: '520px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid rgba(143, 32, 56, 0.3)' }}>
+              <div style={{ height: '520px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid rgba(184, 111, 121, 0.3)' }}>
                 <HumanTwin3D compact={false} />
               </div>
 
@@ -328,7 +328,7 @@ export const DoctorWorkspacePage: React.FC = () => {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
                   {annotations.map((ann) => (
-                    <div key={ann.id} style={{ padding: '0.85rem 1rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+                    <div key={ann.id} style={{ padding: '0.85rem 1rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
                         <span className="badge badge-crimson" style={{ fontSize: '0.65rem' }}>{ann.organ}</span>
                         <span style={{ fontSize: '0.725rem', color: 'var(--color-muted-pink)' }}>{ann.date} • {ann.clinician}</span>
@@ -384,7 +384,7 @@ export const DoctorWorkspacePage: React.FC = () => {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   {prescriptions.map((rx) => (
-                    <div key={rx.id} style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+                    <div key={rx.id} style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{rx.name}</span>
                         <span className="badge badge-success" style={{ fontSize: '0.625rem' }}>Active</span>
@@ -404,7 +404,7 @@ export const DoctorWorkspacePage: React.FC = () => {
                 </h3>
 
                 {rxSuccess && (
-                  <div style={{ padding: '0.75rem', background: 'rgba(78, 170, 131, 0.2)', border: '1px solid var(--color-success)', borderRadius: 'var(--radius-sm)', color: '#8de8c1', fontSize: '0.8rem', marginBottom: '1rem' }}>
+                  <div style={{ padding: '0.75rem', background: 'rgba(184, 111, 121, 0.2)', border: '1px solid var(--color-success)', borderRadius: 'var(--radius-sm)', color: 'var(--color-bone-ivory)', fontSize: '0.8rem', marginBottom: '1rem' }}>
                     ✓ Prescription digitally signed and transmitted via Surescripts e-Rx network.
                   </div>
                 )}
@@ -465,7 +465,7 @@ export const DoctorWorkspacePage: React.FC = () => {
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.825rem' }}>
                   <thead>
-                    <tr style={{ borderBottom: '2px solid rgba(143, 32, 56, 0.3)', color: 'var(--color-muted-pink)', textAlign: 'left' }}>
+                    <tr style={{ borderBottom: '2px solid rgba(184, 111, 121, 0.3)', color: 'var(--color-muted-pink)', textAlign: 'left' }}>
                       <th style={{ padding: '0.6rem' }}>Biomarker</th>
                       <th style={{ padding: '0.6rem' }}>Jan 12, 2026 (Baseline)</th>
                       <th style={{ padding: '0.6rem' }}>Oct 18, 2026 (Current)</th>
@@ -474,21 +474,21 @@ export const DoctorWorkspacePage: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr style={{ borderBottom: '1px solid rgba(143, 32, 56, 0.15)' }}>
+                    <tr style={{ borderBottom: '1px solid rgba(184, 111, 121, 0.15)' }}>
                       <td style={{ padding: '0.65rem', fontWeight: 700 }}>LDL-C Cholesterol</td>
                       <td style={{ padding: '0.65rem' }}>128 mg/dL</td>
                       <td style={{ padding: '0.65rem', fontWeight: 700, color: 'var(--color-success)' }}>104 mg/dL</td>
                       <td style={{ padding: '0.65rem', color: 'var(--color-success)' }}>-24 mg/dL (-18.7%)</td>
                       <td style={{ padding: '0.65rem', color: 'var(--color-muted-pink)' }}>Significant lipid lowering under Atorvastatin 20mg.</td>
                     </tr>
-                    <tr style={{ borderBottom: '1px solid rgba(143, 32, 56, 0.15)' }}>
+                    <tr style={{ borderBottom: '1px solid rgba(184, 111, 121, 0.15)' }}>
                       <td style={{ padding: '0.65rem', fontWeight: 700 }}>Systolic Blood Pressure</td>
                       <td style={{ padding: '0.65rem' }}>138 mmHg</td>
                       <td style={{ padding: '0.65rem', fontWeight: 700, color: 'var(--color-success)' }}>118 mmHg</td>
                       <td style={{ padding: '0.65rem', color: 'var(--color-success)' }}>-20 mmHg (-14.5%)</td>
                       <td style={{ padding: '0.65rem', color: 'var(--color-muted-pink)' }}>Normotensive control achieved under Lisinopril 10mg.</td>
                     </tr>
-                    <tr style={{ borderBottom: '1px solid rgba(143, 32, 56, 0.15)' }}>
+                    <tr style={{ borderBottom: '1px solid rgba(184, 111, 121, 0.15)' }}>
                       <td style={{ padding: '0.65rem', fontWeight: 700 }}>ALT Transaminase</td>
                       <td style={{ padding: '0.65rem' }}>26 U/L</td>
                       <td style={{ padding: '0.65rem', fontWeight: 700, color: 'var(--color-warning)' }}>38 U/L</td>

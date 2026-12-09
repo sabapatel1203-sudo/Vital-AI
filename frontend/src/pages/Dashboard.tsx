@@ -209,7 +209,7 @@ export const DashboardPage: React.FC = () => {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-              <div style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+              <div style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                 <div style={{ fontSize: '0.725rem', color: 'var(--color-muted-pink)' }}>LDL-C Cholesterol</div>
                 <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-warm-white)', margin: '0.2rem 0' }}>
                   104 <span style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>mg/dL</span>
@@ -217,7 +217,7 @@ export const DashboardPage: React.FC = () => {
                 <div style={{ fontSize: '0.7rem', color: 'var(--color-warning)' }}>Target: &lt; 100 mg/dL</div>
               </div>
 
-              <div style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+              <div style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                 <div style={{ fontSize: '0.725rem', color: 'var(--color-muted-pink)' }}>Hemoglobin A1c</div>
                 <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-warm-white)', margin: '0.2rem 0' }}>
                   5.4 <span style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>%</span>
@@ -225,7 +225,7 @@ export const DashboardPage: React.FC = () => {
                 <div style={{ fontSize: '0.7rem', color: 'var(--color-success)' }}>Optimal Non-Diabetic</div>
               </div>
 
-              <div style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+              <div style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                 <div style={{ fontSize: '0.725rem', color: 'var(--color-muted-pink)' }}>Estimated GFR (Renal)</div>
                 <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-warm-white)', margin: '0.2rem 0' }}>
                   98 <span style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>mL/min</span>
@@ -233,7 +233,7 @@ export const DashboardPage: React.FC = () => {
                 <div style={{ fontSize: '0.7rem', color: 'var(--color-success)' }}>Stage 1 Preserved Function</div>
               </div>
 
-              <div style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(143, 32, 56, 0.25)' }}>
+              <div style={{ padding: '0.85rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(184, 111, 121, 0.25)' }}>
                 <div style={{ fontSize: '0.725rem', color: 'var(--color-muted-pink)' }}>hs-CRP Inflammation</div>
                 <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-warm-white)', margin: '0.2rem 0' }}>
                   0.8 <span style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>mg/L</span>
@@ -296,7 +296,7 @@ export const DashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div style={{ padding: '1rem', background: 'rgba(59, 16, 30, 0.5)', border: '1px solid rgba(143, 32, 56, 0.35)', borderRadius: 'var(--radius-sm)' }}>
+            <div style={{ padding: '1rem', background: 'rgba(59, 16, 30, 0.5)', border: '1px solid rgba(184, 111, 121, 0.35)', borderRadius: 'var(--radius-sm)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
                   <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--color-warm-white)' }}>
@@ -308,7 +308,7 @@ export const DashboardPage: React.FC = () => {
                 </div>
                 <span className="badge badge-crimson">Nov 14, 2026</span>
               </div>
-              <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(143, 32, 56, 0.25)', fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>
+              <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(184, 111, 121, 0.25)', fontSize: '0.75rem', color: 'var(--color-muted-pink)' }}>
                 Agenda: 24-hour ambulatory BP reconciliation and lipid panel adjustment.
               </div>
             </div>
@@ -358,7 +358,7 @@ export const DashboardPage: React.FC = () => {
       {/* ── Share with Doctor Modal ── */}
       {shareModalOpen && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(10, 3, 6, 0.85)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
-          <div style={{ background: 'var(--color-bg-surface)', border: '1px solid rgba(143, 32, 56, 0.4)', borderRadius: 'var(--radius-lg)', maxWidth: '540px', width: '100%', padding: '2rem', boxShadow: 'var(--shadow-lg)' }}>
+          <div style={{ background: 'var(--color-bg-surface)', border: '1px solid rgba(184, 111, 121, 0.4)', borderRadius: 'var(--radius-lg)', maxWidth: '540px', width: '100%', padding: '2rem', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Share2 size={18} color="var(--color-heart-red)" />
@@ -374,7 +374,7 @@ export const DashboardPage: React.FC = () => {
             </p>
 
             {shareSuccess ? (
-              <div style={{ padding: '1.25rem', background: 'rgba(78, 170, 131, 0.15)', border: '1px solid var(--color-success)', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
+              <div style={{ padding: '1.25rem', background: 'rgba(184, 111, 121, 0.15)', border: '1px solid var(--color-success)', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
                 <CheckCircle2 size={32} color="var(--color-success)" style={{ margin: '0 auto 0.5rem' }} />
                 <div style={{ fontWeight: 700, color: 'var(--color-warm-white)', fontSize: '0.95rem' }}>Access Token Generated & Dispatched</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--color-muted-pink)', marginTop: '0.25rem' }}>

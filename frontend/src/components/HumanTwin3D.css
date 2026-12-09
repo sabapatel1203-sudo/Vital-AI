@@ -7,11 +7,11 @@
   width: 100%;
   height: 100%;
   min-height: 580px;
-  background: radial-gradient(circle at 50% 45%, #2a0b16 0%, #1a0810 55%, #10040a 100%);
+  background: radial-gradient(circle at 50% 45%, #3A2B36 0%, #30232D 55%, #1E151C 100%);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid rgba(143, 32, 56, 0.35);
-  box-shadow: 0 16px 48px rgba(10, 3, 6, 0.7), inset 0 0 80px rgba(197, 40, 72, 0.08);
+  border: 1px solid rgba(233, 217, 201, 0.12);
+  box-shadow: 0 16px 48px rgba(30, 21, 28, 0.8), inset 0 0 60px rgba(184, 111, 121, 0.08);
 }
 
 .crimson-twin-canvas {
@@ -92,8 +92,8 @@
 .crimson-twin-mode-toggle {
   pointer-events: auto;
   display: inline-flex;
-  background: rgba(34, 13, 22, 0.85);
-  border: 1px solid rgba(143, 32, 56, 0.45);
+  background: rgba(48, 35, 45, 0.88);
+  border: 1px solid rgba(233, 217, 201, 0.16);
   border-radius: var(--radius-full);
   padding: 3px;
   backdrop-filter: blur(12px);
@@ -105,7 +105,7 @@
   border: none;
   padding: 0.45rem 1rem;
   border-radius: var(--radius-full);
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   font-size: 0.785rem;
   font-weight: 600;
   cursor: pointer;
@@ -116,18 +116,18 @@
 }
 
 .crimson-twin-mode-btn.active {
-  background: linear-gradient(135deg, var(--color-heart-red), var(--color-crimson));
-  color: #FFF7F7;
+  background: linear-gradient(135deg, var(--color-arterial-rose), var(--color-arterial-rose-dark));
+  color: var(--color-bone-ivory);
   font-weight: 700;
-  box-shadow: 0 2px 10px rgba(197, 40, 72, 0.4);
+  box-shadow: 0 2px 10px rgba(184, 111, 121, 0.35);
 }
 
 .crimson-twin-system-bar {
   pointer-events: auto;
   display: flex;
   gap: 0.35rem;
-  background: rgba(34, 13, 22, 0.8);
-  border: 1px solid rgba(143, 32, 56, 0.35);
+  background: rgba(48, 35, 45, 0.88);
+  border: 1px solid rgba(233, 217, 201, 0.16);
   border-radius: var(--radius-full);
   padding: 3px;
   backdrop-filter: blur(12px);
@@ -139,7 +139,7 @@
   border: none;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-full);
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   font-size: 0.725rem;
   font-weight: 600;
   cursor: pointer;
@@ -148,14 +148,14 @@
 }
 
 .crimson-twin-sys-btn:hover {
-  color: var(--color-warm-white);
-  background: rgba(215, 131, 156, 0.1);
+  color: var(--color-bone-ivory);
+  background: rgba(233, 217, 201, 0.1);
 }
 
 .crimson-twin-sys-btn.active {
-  background: rgba(197, 40, 72, 0.25);
-  color: var(--color-heart-red);
-  border: 1px solid rgba(197, 40, 72, 0.45);
+  background: rgba(184, 111, 121, 0.25);
+  color: var(--color-arterial-rose-hover);
+  border: 1px solid var(--color-arterial-rose);
 }
 
 /* Bottom Telemetry HUD overlay */
@@ -173,8 +173,8 @@
 
 .crimson-twin-vital-card {
   pointer-events: auto;
-  background: rgba(34, 13, 22, 0.88);
-  border: 1px solid rgba(143, 32, 56, 0.4);
+  background: rgba(48, 35, 45, 0.90);
+  border: 1px solid rgba(233, 217, 201, 0.15);
   border-radius: var(--radius-md);
   padding: 0.65rem 0.95rem;
   backdrop-filter: blur(12px);
@@ -184,30 +184,48 @@
 }
 
 .crimson-twin-vital-card:hover {
-  border-color: var(--color-heart-red);
+  border-color: var(--color-arterial-rose);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(197, 40, 72, 0.3);
+  box-shadow: 0 4px 16px rgba(184, 111, 121, 0.25);
 }
 
 .crimson-twin-vital-card.selected {
-  border-color: var(--color-heart-red);
-  background: rgba(59, 16, 30, 0.95);
-  box-shadow: 0 0 20px rgba(197, 40, 72, 0.35);
+  border-color: var(--color-arterial-rose);
+  background: rgba(68, 52, 65, 0.95);
+  box-shadow: 0 0 20px rgba(184, 111, 121, 0.30);
 }
 
 .crimson-twin-controls {
   pointer-events: auto;
   display: flex;
   gap: 0.4rem;
+  align-items: center;
+}
+
+.crimson-twin-view-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-bone-ivory-muted);
+  font-size: 0.685rem;
+  font-weight: 700;
+  padding: 0.28rem 0.55rem;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.crimson-twin-view-btn:hover {
+  color: var(--color-bone-ivory);
+  background: rgba(184, 111, 121, 0.25);
 }
 
 .crimson-twin-ctrl-btn {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-sm);
-  background: rgba(34, 13, 22, 0.85);
-  border: 1px solid rgba(143, 32, 56, 0.35);
-  color: var(--color-muted-pink);
+  background: rgba(48, 35, 45, 0.88);
+  border: 1px solid rgba(233, 217, 201, 0.16);
+  color: var(--color-bone-ivory-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -217,9 +235,9 @@
 }
 
 .crimson-twin-ctrl-btn:hover {
-  color: var(--color-warm-white);
-  border-color: var(--color-brain-rose);
-  background: rgba(59, 16, 30, 0.9);
+  color: var(--color-bone-ivory);
+  border-color: var(--color-arterial-rose);
+  background: rgba(68, 52, 65, 0.9);
 }
 
 /* Realistic Anatomical Callout Pin */
@@ -243,9 +261,9 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-heart-red);
-  box-shadow: 0 0 10px var(--color-heart-red);
-  border: 2px solid #FFF7F7;
+  background: var(--color-arterial-rose);
+  box-shadow: 0 0 10px var(--color-arterial-rose);
+  border: 2px solid var(--color-bone-ivory);
   position: relative;
 }
 
@@ -254,7 +272,7 @@
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 1px solid rgba(197, 40, 72, 0.6);
+  border: 1px solid rgba(184, 111, 121, 0.6);
   animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 
@@ -271,11 +289,11 @@
 }
 
 .crimson-pin-label {
-  background: rgba(24, 9, 15, 0.92);
-  border: 1px solid rgba(197, 40, 72, 0.4);
+  background: rgba(30, 21, 28, 0.94);
+  border: 1px solid rgba(184, 111, 121, 0.35);
   padding: 0.3rem 0.65rem;
   border-radius: var(--radius-xs);
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   font-size: 0.725rem;
   font-weight: 600;
   backdrop-filter: blur(8px);
@@ -284,14 +302,15 @@
 }
 
 .crimson-pin--active .crimson-pin-dot {
-  background: #FFF7F7;
-  box-shadow: 0 0 16px var(--color-heart-red), 0 0 24px var(--color-heart-red);
+  background: var(--color-bone-ivory);
+  box-shadow: 0 0 16px var(--color-arterial-rose), 0 0 24px var(--color-arterial-rose);
 }
 
 .crimson-pin--active .crimson-pin-label {
-  background: linear-gradient(135deg, var(--color-heart-red), var(--color-crimson));
-  border-color: #FFF7F7;
-  box-shadow: 0 0 14px rgba(197, 40, 72, 0.6);
+  background: linear-gradient(135deg, var(--color-arterial-rose), var(--color-arterial-rose-dark));
+  color: var(--color-plum-dark);
+  border-color: var(--color-bone-ivory);
+  box-shadow: 0 0 14px rgba(184, 111, 121, 0.5);
   font-weight: 700;
 }
 

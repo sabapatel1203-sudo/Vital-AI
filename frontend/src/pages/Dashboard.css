@@ -10,8 +10,8 @@
 }
 
 .patient-dash-header {
-  border-bottom: 1px solid rgba(143, 32, 56, 0.25);
-  background: linear-gradient(180deg, rgba(34, 13, 22, 0.9) 0%, rgba(24, 9, 15, 0.95) 100%);
+  border-bottom: 1px solid rgba(233, 217, 201, 0.12);
+  background: linear-gradient(180deg, rgba(48, 35, 45, 0.95) 0%, rgba(30, 21, 28, 0.98) 100%);
   padding: 1.75rem 2.5rem;
 }
 
@@ -35,26 +35,26 @@
   width: 52px;
   height: 52px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-heart-red), var(--color-crimson));
+  background: linear-gradient(135deg, var(--color-arterial-rose), var(--color-arterial-rose-dark));
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
   font-weight: 800;
-  color: #FFF7F7;
-  box-shadow: 0 4px 16px rgba(197, 40, 72, 0.35);
+  color: var(--color-plum-dark);
+  box-shadow: 0 4px 16px rgba(184, 111, 121, 0.30);
 }
 
 .patient-dash-title {
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   margin-bottom: 0.2rem;
 }
 
 .patient-dash-meta {
   font-size: 0.8rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -72,8 +72,8 @@
 
 /* Clinical Panel Containers */
 .clinical-panel {
-  background: var(--color-bg-surface);
-  border: 1px solid rgba(143, 32, 56, 0.28);
+  background: var(--color-plum-surface);
+  border: 1px solid rgba(233, 217, 201, 0.12);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
@@ -86,13 +86,13 @@
   align-items: center;
   padding-bottom: 0.85rem;
   margin-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(143, 32, 56, 0.2);
+  border-bottom: 1px solid rgba(233, 217, 201, 0.10);
 }
 
 .clinical-panel-title {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   display: flex;
@@ -106,7 +106,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 0.85rem;
-  border-bottom: 1px solid rgba(143, 32, 56, 0.15);
+  border-bottom: 1px solid rgba(233, 217, 201, 0.08);
   font-size: 0.85rem;
   transition: background var(--transition-fast);
 }
@@ -116,17 +116,17 @@
 }
 
 .data-row-item:hover {
-  background: rgba(59, 16, 30, 0.3);
+  background: rgba(68, 52, 65, 0.35);
 }
 
 .data-row-label {
   font-weight: 600;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
 }
 
 .data-row-subtext {
   font-size: 0.75rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   margin-top: 0.15rem;
 }
 
@@ -137,20 +137,20 @@
   justify-content: space-between;
   padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--color-bg-surface-elevated);
-  border: 1px solid rgba(143, 32, 56, 0.25);
+  background: var(--color-plum-elevated);
+  border: 1px solid rgba(233, 217, 201, 0.10);
   margin-bottom: 0.65rem;
 }
 
 .med-row-name {
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
 }
 
 .med-row-meta {
   font-size: 0.75rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
 }
 
 /* Timeline Vertical Track */
@@ -169,7 +169,7 @@
   bottom: 6px;
   left: 6px;
   width: 2px;
-  background: rgba(143, 32, 56, 0.35);
+  background: rgba(184, 111, 121, 0.30);
 }
 
 .timeline-entry {
@@ -183,15 +183,15 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-heart-red);
-  box-shadow: 0 0 8px var(--color-heart-red);
-  border: 2px solid var(--color-bg-burgundy);
+  background: var(--color-arterial-rose);
+  box-shadow: 0 0 8px var(--color-arterial-rose);
+  border: 2px solid var(--color-plum);
 }
 
 .timeline-date {
   font-size: 0.725rem;
   font-weight: 700;
-  color: var(--color-heart-red);
+  color: var(--color-arterial-rose-hover);
   text-transform: uppercase;
   margin-bottom: 0.2rem;
 }
@@ -199,12 +199,12 @@
 .timeline-heading {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-warm-white);
+  color: var(--color-bone-ivory);
 }
 
 .timeline-body-text {
   font-size: 0.785rem;
-  color: var(--color-muted-pink);
+  color: var(--color-bone-ivory-muted);
   margin-top: 0.2rem;
   line-height: 1.45;
 }

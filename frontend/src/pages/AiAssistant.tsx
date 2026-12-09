@@ -137,11 +137,11 @@ export const AiAssistantPage: React.FC = () => {
   return (
     <div style={{ paddingTop: '70px', minHeight: '100vh', background: 'var(--color-bg-burgundy)', color: 'var(--color-warm-white)', display: 'flex', flexDirection: 'column' }}>
       {/* Top Header */}
-      <header style={{ padding: '1.25rem 2.5rem', background: 'var(--color-bg-surface)', borderBottom: '1px solid rgba(143, 32, 56, 0.25)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <header style={{ padding: '1.25rem 2.5rem', background: 'var(--color-bg-surface)', borderBottom: '1px solid rgba(184, 111, 121, 0.25)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--color-heart-red), var(--color-crimson))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Sparkles size={16} color="#FFF7F7" />
+              <Sparkles size={16} color="var(--color-bone-ivory)" />
             </div>
             <h1 style={{ fontSize: '1.35rem', fontWeight: 800, margin: 0 }}>
               Ask Your Body • AI Medical Assistant
@@ -192,14 +192,14 @@ export const AiAssistantPage: React.FC = () => {
                   background: isUser
                     ? 'var(--color-heart-red)'
                     : msg.isWarning
-                    ? 'rgba(197, 40, 72, 0.25)'
+                    ? 'rgba(184, 111, 121, 0.25)'
                     : 'var(--color-bg-surface-elevated)',
                   border: `1px solid ${
                     isUser
                       ? 'transparent'
                       : msg.isWarning
                       ? 'var(--color-heart-red)'
-                      : 'rgba(143, 32, 56, 0.3)'
+                      : 'rgba(184, 111, 121, 0.3)'
                   }`,
                   color: 'var(--color-warm-white)',
                   fontSize: '0.875rem',
@@ -212,7 +212,7 @@ export const AiAssistantPage: React.FC = () => {
 
                 {/* Organ Link pill */}
                 {msg.referencedOrganId && (
-                  <div style={{ marginTop: '0.85rem', paddingTop: '0.65rem', borderTop: '1px solid rgba(143, 32, 56, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ marginTop: '0.85rem', paddingTop: '0.65rem', borderTop: '1px solid rgba(184, 111, 121, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span style={{ fontSize: '0.725rem', color: 'var(--color-brain-rose)' }}>
                       Connected Organ: <strong>{msg.referencedOrganId.toUpperCase()}</strong>
                     </span>
@@ -267,8 +267,8 @@ export const AiAssistantPage: React.FC = () => {
         })}
 
         {isLoading && (
-          <div style={{ alignSelf: 'flex-start', padding: '0.85rem 1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(143, 32, 56, 0.3)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--color-muted-pink)' }}>
-            <div style={{ width: '16px', height: '16px', borderRadius: '50%', border: '2px solid rgba(197, 40, 72, 0.3)', borderTopColor: 'var(--color-heart-red)', animation: 'spin 1s linear infinite' }} />
+          <div style={{ alignSelf: 'flex-start', padding: '0.85rem 1.25rem', background: 'var(--color-bg-surface-elevated)', borderRadius: 'var(--radius-lg)', border: '1px solid rgba(184, 111, 121, 0.3)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--color-muted-pink)' }}>
+            <div style={{ width: '16px', height: '16px', borderRadius: '50%', border: '2px solid rgba(184, 111, 121, 0.3)', borderTopColor: 'var(--color-heart-red)', animation: 'spin 1s linear infinite' }} />
             <span>Consulting physiological telemetry and clinical knowledge graphs...</span>
           </div>
         )}
@@ -277,7 +277,7 @@ export const AiAssistantPage: React.FC = () => {
       </div>
 
       {/* Input Box Footer */}
-      <footer style={{ background: 'var(--color-bg-surface)', borderTop: '1px solid rgba(143, 32, 56, 0.25)', padding: '1rem 2rem 1.5rem' }}>
+      <footer style={{ background: 'var(--color-bg-surface)', borderTop: '1px solid rgba(184, 111, 121, 0.25)', padding: '1rem 2rem 1.5rem' }}>
         <div style={{ maxWidth: '980px', margin: '0 auto' }}>
           <form
             onSubmit={(e) => {
